@@ -36,6 +36,7 @@
   .tier h3{font-size:17px;font-weight:700;color:var(--muted)}
   .tier .price{display:flex;align-items:baseline;gap:3px;font-family:var(--display);font-size:40px;font-weight:800;margin:8px 0 2px}
   .tier .price .per{font-size:14px;color:var(--muted);font-weight:600}
+  .tier .price s.was{font-size:18px;color:var(--muted);font-weight:600;margin-left:6px}
   .tier .price-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 0 16px;min-height:32px}
   .tier .blurb{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0 0 18px}
   .tier ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin:0 0 22px}
@@ -160,6 +161,11 @@
   </div>
   <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></nav>
+
+<div class="sale-bar" data-sale hidden><div class="wrap">
+  <span><strong data-sale-name></strong> <span data-sale-sentence></span></span>
+  <a data-app="register" href="https://app.legisly.ai/auth/register">Start free trial</a>
+</div></div>
 
 <main>
   <div class="wrap page-head">
@@ -483,6 +489,46 @@
 
   picker.hidden=false;
   choose(MIN);
+})();
+
+/* A sale for everyone, when site.js finds one live: each plan it covers shows
+   its price during the sale with today's price struck through. The cycle switch
+   and the seat picker rewrite the prices, so this runs again after each. */
+(function(){
+  var sale=null;
+  function money(amount){
+    return "$"+amount.toLocaleString("en-US",{minimumFractionDigits:amount%1?2:0,maximumFractionDigits:2});
+  }
+  function cycleNow(){
+    var on=document.querySelector('.cycle [aria-pressed="true"]');
+    return on?on.dataset.cycle:"monthly";
+  }
+  function mark(){
+    if(!sale)return;
+    var mode=cycleNow();
+    document.querySelectorAll(".tier").forEach(function(tier){
+      var link=tier.querySelector("[data-plan]");
+      var amount=tier.querySelector(".price > span:first-child");
+      if(!link||!amount)return;
+      var was=tier.querySelector(".price s.was");
+      if(was)was.remove();
+      /* Text this script wrote is still there: start again from today's price. */
+      var full=amount.textContent===amount.dataset.cut?amount.dataset.full:amount.textContent;
+      amount.textContent=full;
+      if(sale.plans.indexOf(link.dataset.plan)<0||sale.cycles.indexOf(mode)<0)return;
+      var cut=Number(full.replace(/[^0-9.]/g,""))*(1-sale.percent_off/100);
+      amount.dataset.full=full;
+      amount.textContent=money(Math.round(cut*100)/100);
+      amount.dataset.cut=amount.textContent;
+      var struck=document.createElement("s");
+      struck.className="was";
+      struck.textContent=full;
+      amount.after(struck);
+    });
+  }
+  document.addEventListener("legisly:sale",function(event){sale=event.detail;mark()});
+  document.addEventListener("legisly:cycle",mark);
+  document.addEventListener("legisly:relink",mark);
 })();
 </script>
 </body>

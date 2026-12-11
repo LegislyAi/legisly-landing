@@ -36,6 +36,12 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,nav,footer{position:relative;z-index:1}
 
+/* SALE BAR: a sale for everyone, filled in by site.js when one is live; hidden until then */
+.sale-bar{position:relative;z-index:1;background:var(--primary-soft);color:var(--ink);border-bottom:1px solid var(--border)}
+.sale-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding-top:10px;padding-bottom:10px;font-size:14px;line-height:1.4;text-align:center}
+.sale-bar strong{font-family:var(--display);font-weight:800}
+.sale-bar a{font-weight:700;color:var(--primary);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+
 /* NAV */
 body>nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .nav-in{display:flex;align-items:center;gap:14px;height:70px}
