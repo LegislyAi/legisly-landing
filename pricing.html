@@ -36,8 +36,8 @@
   .tier h3{font-size:17px;font-weight:700;color:var(--muted)}
   .tier .price{display:flex;align-items:baseline;gap:3px;font-family:var(--display);font-size:40px;font-weight:800;margin:8px 0 2px}
   .tier .price .per{font-size:14px;color:var(--muted);font-weight:600}
-  .tier .price s.was{font-size:18px;color:var(--muted);font-weight:600;margin-left:6px}
-  .tier .price-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 0 16px;min-height:32px}
+  .tier .price s{font-size:18px;color:var(--muted);font-weight:600;margin-left:6px}
+  .tier .price-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 0 16px;min-height:32px;text-wrap:balance}
   .tier .blurb{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0 0 18px}
   .tier ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin:0 0 22px}
   .tier li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:500;line-height:1.4}
@@ -368,6 +368,56 @@
 </div></footer>
 
 <script>
+/* A sale for everyone, when site.js finds one live. The cycle switch and the
+   seat picker below write a plan's regular price, then hand its card to
+   sale.mark. A card the sale covers (it can be for some plans, for one billing
+   period, or from a number of seats) shows the price while it lasts, with the
+   regular one struck through and what each bill comes to under it. */
+var sale=(function(){
+  var live=null;
+  document.addEventListener("legisly:sale",function(event){live=event.detail});
+
+  function money(amount){
+    return "$"+amount.toLocaleString("en-US",{minimumFractionDigits:amount%1?2:0,maximumFractionDigits:2});
+  }
+  function covers(plan,mode,seats){
+    return !!live&&live.plans.indexOf(plan)>=0&&live.cycles.indexOf(mode)>=0&&seats>=(live.min_seats||1);
+  }
+  /* What's left of an amount, to the cent. */
+  function cut(amount){return Math.round(amount*(100-live.percent_off))/100}
+  /* What an amount comes to while the sale lasts, or the same amount where it
+     doesn't reach. */
+  function during(plan,mode,seats,amount){return covers(plan,mode,seats)?cut(amount):amount}
+
+  /* "$245 billed monthly for 3 months, then $350". A yearly bill covers twelve
+     months, so months off take their percent off every year they reach into. */
+  function bills(mode,amount){
+    var now=money(cut(amount));
+    if(live.duration==="forever")return now+" billed "+mode;
+    var unit=mode==="yearly"?"year":"month";
+    var months=live.duration==="once"?1:live.duration_months;
+    var count=mode==="yearly"?Math.ceil(months/12):months;
+    var lasts=count===1?" for the first "+unit:" billed "+mode+" for "+count+" "+unit+"s";
+    return now+lasts+", then "+money(amount);
+  }
+
+  /* "each" is what one seat costs a bill: a month's price, or a year's. */
+  function mark(card,plan,mode,seats,each){
+    var struck=card.querySelector(".price s");
+    if(struck)struck.remove();
+    if(!covers(plan,mode,seats))return;
+    var price=card.querySelector(".price > span");
+    var note=card.querySelector(".price-note");
+    struck=document.createElement("s");
+    struck.textContent=price.textContent;
+    price.after(struck);
+    price.textContent=money(mode==="yearly"?Math.round(cut(each)*100/12)/100:cut(each));
+    note.textContent=note.textContent.split(" · ")[0]+" · "+bills(mode,each*seats);
+  }
+
+  return {during:during,mark:mark};
+})();
+
 /* Billing-cycle switch: swaps the displayed prices and re-points the plan CTAs.
    The Team seat picker redraws itself when it hears legisly:cycle, and site.js
    rebuilds the hrefs when it hears legisly:relink. A seat row carries a monthly
@@ -377,9 +427,23 @@
   if(!cycle)return;
   var buttons=[].slice.call(cycle.querySelectorAll("button"));
   var swappable=document.querySelectorAll("[data-monthly]:not([data-from])");
+  var mode="monthly";
 
-  function apply(mode){
+  function dollars(text){return Number(text.replace(/[^0-9.]/g,""))}
+
+  function show(){
     swappable.forEach(function(el){el.textContent=el.dataset[mode]});
+    document.querySelectorAll(".price [data-monthly]").forEach(function(price){
+      var card=price.closest(".tier");
+      /* A month's bill is the price itself; a year's is in the line under it. */
+      var bill=mode==="yearly"?card.querySelector(".price-note").dataset.yearly:price.dataset.monthly;
+      sale.mark(card,card.querySelector("[data-plan]").dataset.plan,mode,1,dollars(bill));
+    });
+  }
+
+  function apply(chosen){
+    mode=chosen;
+    show();
     document.querySelectorAll("[data-plan]").forEach(function(link){link.dataset.cycle=mode});
     buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.cycle===mode))});
     document.dispatchEvent(new Event("legisly:cycle"));
@@ -387,6 +451,7 @@
   }
 
   buttons.forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.cycle)})});
+  document.addEventListener("legisly:sale",show);
 })();
 
 /* Team seat picker. The per-seat amount depends on the seat count and applies
@@ -443,6 +508,7 @@
       if(row===band)row.setAttribute("aria-current","true");
       else row.removeAttribute("aria-current");
     });
+    sale.mark(picker.closest(".tier"),"team",mode(),seats,each);
     var count=cheaper();
     tip.textContent="";
     rest.hidden=count!==null;
@@ -451,7 +517,7 @@
       use.type="button";
       use.textContent="Use "+count+" seats";
       use.addEventListener("click",function(){choose(count);field.focus()});
-      tip.appendChild(document.createTextNode(count+" seats cost "+money(total(count))+(yearly?"/yr":"/mo")+", less than "+seats+". "));
+      tip.appendChild(document.createTextNode(count+" seats cost "+money(sale.during("team",mode(),count,total(count)))+(yearly?"/yr":"/mo")+", less than "+seats+". "));
       tip.appendChild(use);
     }
     links.forEach(function(link){
@@ -486,49 +552,10 @@
   field.addEventListener("blur",function(){field.value=seats});
   field.addEventListener("focus",function(){field.select()});
   document.addEventListener("legisly:cycle",show);
+  document.addEventListener("legisly:sale",show);
 
   picker.hidden=false;
   choose(MIN);
-})();
-
-/* A sale for everyone, when site.js finds one live: each plan it covers shows
-   its price during the sale with today's price struck through. The cycle switch
-   and the seat picker rewrite the prices, so this runs again after each. */
-(function(){
-  var sale=null;
-  function money(amount){
-    return "$"+amount.toLocaleString("en-US",{minimumFractionDigits:amount%1?2:0,maximumFractionDigits:2});
-  }
-  function cycleNow(){
-    var on=document.querySelector('.cycle [aria-pressed="true"]');
-    return on?on.dataset.cycle:"monthly";
-  }
-  function mark(){
-    if(!sale)return;
-    var mode=cycleNow();
-    document.querySelectorAll(".tier").forEach(function(tier){
-      var link=tier.querySelector("[data-plan]");
-      var amount=tier.querySelector(".price > span:first-child");
-      if(!link||!amount)return;
-      var was=tier.querySelector(".price s.was");
-      if(was)was.remove();
-      /* Text this script wrote is still there: start again from today's price. */
-      var full=amount.textContent===amount.dataset.cut?amount.dataset.full:amount.textContent;
-      amount.textContent=full;
-      if(sale.plans.indexOf(link.dataset.plan)<0||sale.cycles.indexOf(mode)<0)return;
-      var cut=Number(full.replace(/[^0-9.]/g,""))*(1-sale.percent_off/100);
-      amount.dataset.full=full;
-      amount.textContent=money(Math.round(cut*100)/100);
-      amount.dataset.cut=amount.textContent;
-      var struck=document.createElement("s");
-      struck.className="was";
-      struck.textContent=full;
-      amount.after(struck);
-    });
-  }
-  document.addEventListener("legisly:sale",function(event){sale=event.detail;mark()});
-  document.addEventListener("legisly:cycle",mark);
-  document.addEventListener("legisly:relink",mark);
 })();
 </script>
 </body>
