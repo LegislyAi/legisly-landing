@@ -83,7 +83,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .ic-gold{background:color-mix(in srgb,var(--gold) 26%,#fff);color:#A8842A;--ico-accent:var(--primary)}
 
 /* page header */
-.page-head{padding:72px 0 30px;text-align:center}
+.page-head{padding-top:72px;padding-bottom:30px;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12.5px;letter-spacing:.04em;padding:8px 14px;border-radius:999px;font-family:var(--display)}
 .page-head h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;margin:20px 0 0}
 .page-head h1 .pop{color:var(--primary)}
@@ -155,7 +155,7 @@ footer{padding:54px 0 40px;border-top:1px solid var(--border);background:var(--s
   .wrap{padding:0 20px}
   .nav-links a{padding-left:20px;padding-right:20px}
   .nav-links a.nav-cta{margin-left:20px;margin-right:20px}
-  .page-head{padding:44px 0 22px}
+  .page-head{padding-top:44px;padding-bottom:22px}
   .page-head h1{font-size:clamp(30px,8.4vw,46px)}
   .page-head .lede{font-size:16px}
   .big{font-size:clamp(26px,7vw,40px)}
