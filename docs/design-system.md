@@ -24,6 +24,11 @@ this doc to match.
 | --border | #F0DEC9 | 1px borders on cards, nav, inputs |
 | --dark / --dark-2 | #231712 / #2E2018 | Dark sections (footer) |
 
+Derived in `:root` from the colors above, for text that has to stay readable:
+`--copy` (body copy), `--primary-ink` (orange links and small orange text),
+`--primary-deep` (orange text on `--primary-soft`), `--accent-ink` (teal text). Use
+`--primary` and `--accent` themselves for fills, icons and large display type.
+
 Each accent color has a `-soft` pair for tinted backgrounds; use
 `color-mix(in srgb, var(--x) N%, ...)` for in-between tints.
 
@@ -31,16 +36,17 @@ Each accent color has a `-soft` pair for tinted backgrounds; use
 
 - Headings / display (`--display`): Bricolage Grotesque (400–800), tight letter-spacing (-.02em)
 - Body / UI (`--body`): Hanken Grotesk (400–800)
-- Headline sizes use `clamp()` for fluid scaling
+- Headline sizes use `clamp()` for fluid scaling; display type tightens to about -.04em
+- Body copy is 16px or larger; nothing a visitor has to read is under 13px
 
 ## Key Rules
 
-- Rounded corners everywhere: `--radius` (18px) for cards, `--radius-sm` (12px) for smaller elements, `border-radius:999px` for pills
-- Borders are 1px solid `--border`
+- Rounded corners everywhere: `--radius` (18px) for cards, `--radius-lg` (30px) for large panels and photos, `--radius-sm` (12px) for smaller elements, `border-radius:999px` for pills
+- Borders are 1px `--border`, drawn as an inset shadow on cards so the lit edge can sit over them
 - Shadows are warm-toned (`--shadow`, `--shadow-lift`) — never gray-blue
-- Hover lift pattern: `transform:translateY(-2px)` (buttons) or `-5px` (cards) plus `--shadow-lift`
-- Scroll-in animation: add `.reveal` class; the per-page IntersectionObserver script adds `.in`
-- Sentence case headlines (no uppercase except `.kicker` labels)
+- Cards lift 4px on hover, with `--shadow-lift`
+- Scroll-in animation: add the `.reveal` class to each card, not the grid, so they arrive one after another; `site.js` adds `.in`
+- Sentence case everywhere, kickers included; no all-caps labels
 
 ## Icons
 
@@ -85,34 +91,46 @@ say what *does* ship today, so the section stays useful rather than aspirational
 
 Every page's nav closes with the same two-door pair: `.nav-login` (quiet muted
 text link, existing customers) then `.nav-cta` (orange button, "Start free
-trial"). In the mobile drawer the pair is separated from the section links by a
-1px `--border` rule so the auth actions read as their own group.
+trial"). The nav floats: it is clear at the top of a page and draws in to a blurred
+bar once the page has moved.
 
 Closing CTA cards pair the trial button with a demo button inside
-`.cta-actions`; on `.cta-card` the ghost button is re-tinted for the orange
-gradient (translucent white fill, white text) and both go full-width under 560px.
+`.cta-actions`; on `.cta-card` (the Capitol at sunset, printed in orange) the ghost button is
+re-tinted (translucent white fill, white text) and both go full-width under 560px.
 
 ## Motion
 
-- Stacked warm shadows (`--shadow`, `--shadow-lift`): hairline ring + contact
-  + ambient. Never a single heavy drop.
-- Hero atmosphere: blurred aurora blobs (`.hero::before`, drifting 16s loop) —
-  warm orange/amber dominant, teal kept faint (≤14%) so the cream never reads
-  muddy. Gradient headline accent via `background-clip:text` on `.pop`.
-- The hero trial badge ("FREE FOR 14 DAYS") is an organic ink-stamp SVG (wobbly
-  blob + dashed ring + satellite droplets) with a delayed "thunk" entrance
-  (`stamp` keyframes). Promotional badges should use this stamped-ink language,
-  not plain circles.
-- Primary buttons carry a hover sheen sweep (`.btn.primary::after`).
-- Buttons: hover = `translateY(-2px)` + lift shadow; press = `scale(.97)`.
-- Cards: hover = lift + orange-tinted border + 3px gradient top hairline
-  (`::before`) + icon plate spring.
-- Scroll reveals via `.reveal`; hero uses the `rise` entrance choreography
-  (staggered 80ms delays).
-- `--spring` (`cubic-bezier(.34,1.4,.5,1)`) is the standard overshoot easing
-  for icon/ornament micro-interactions.
-- All motion is disabled under `prefers-reduced-motion` (handled globally in
-  styles.css — never add an animation outside that guard's reach).
+The logo is a dome drawn in dots, so dots are what moves on this site. `motion.js` draws
+them and runs every effect below; a page opts in with an attribute.
+
+| Attribute | What it does |
+|-----------|--------------|
+| `data-dots="orb"`, `"dome"`, `"shield"` | On a `<canvas aria-hidden="true">`. The orb gathers as it loads (home, About, 404). The dome is scrubbed by its section: loose pages become the Capitol's dome (home). The shield turns gently (Security). |
+| `.page-head` or `data-grid` | Squares behind a header, with sparks that run the lines and burst when two meet. |
+| `data-scrub="a b"` | Sets `--p` from 0 to 1 while the element's top travels from `a` to `b` of the window's height. `"pin"` runs while a tall section passes a sticky child; `"through"` runs while the window travels down the element. CSS does the rest from `--p`. |
+| `data-ink-scene` + `data-ink` | Copy that inks in word by word as its scrubbed section is read. |
+| `.big`, `data-words` | A heading that arrives a word at a time. |
+| `data-play` | Adds `.play` once, when the element comes into view. |
+| `data-beams` + `data-beam` + `data-hub` | Lines drawn from each source into one mark. |
+| `data-slider` | A thumb that slides under the pressed or active choice. |
+| `data-spy` | Marks the jump link of the part being read. |
+
+Rules:
+
+- Motion never carries content and never changes words. `--p` defaults to its finished value
+  in CSS, so a page without JavaScript shows the end state.
+- Canvases draw only while they are on screen and the tab is in front.
+- Everything stands still under `prefers-reduced-motion`: the guard is global in `styles.css`,
+  and `motion.js` draws one finished frame.
+- Cards (`.feat`, `.fcard`, `.scard` and the rest of that list in `styles.css`) share one
+  surface: on hover they lift 4px and the border lights where the pointer is. A new card joins
+  that list, and the one in `motion.js`, instead of getting its own hover.
+- Primary buttons lean toward the pointer and carry a sheen on hover; pressing scales to .97.
+- Photos sit in a `.band` that opens to full size on scroll, or drift inside a clipped frame.
+- `--ease` is the standard curve; `--spring` is for icon plates and small ornaments only.
+- Shadows stay stacked and warm (`--shadow`, `--shadow-lift`), never a single heavy drop.
+- The trial badge ("FREE FOR 14 DAYS") is an ink stamp with a delayed thunk. Promotional
+  badges use this stamped-ink language, not plain circles.
 - Keyboard focus uses the global `:focus-visible` orange outline.
 
 ## Brand Assets (Logo)
