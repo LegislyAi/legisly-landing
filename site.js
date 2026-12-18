@@ -9,6 +9,10 @@
      fails to load, the links still go to the right place. */
   var APP_ORIGIN = 'https://app.legisly.ai';
   var APP_PATHS = { register: '/auth/register', login: '/auth/login' };
+  /* The app's API, which says whether a sale for everyone is live. */
+  var API_ORIGIN = 'https://api.legisly.ai';
+  /* How long the page waits for that answer before keeping today's prices. */
+  var SALE_WAIT_MS = 1500;
 
   var CARRY = /^(utm_[a-z_]+|gclid|fbclid|msclkid)$/;
 
@@ -28,6 +32,9 @@
       carried.utm_source = 'legisly.ai';
       carried.utm_medium = 'landing';
     }
+    /* An offer link (?offer=holiday-sale) rides along to the app's sign-up. */
+    var offer = (new URLSearchParams(location.search).get('offer') || '').toLowerCase();
+    if (/^[a-z0-9-]{1,80}$/.test(offer)) carried.offer = offer;
     carried.ref = pageRef();
     return carried;
   }
@@ -104,9 +111,38 @@
     });
   }
 
+  /* A sale for everyone, when one is live: the bar says it, and the pricing page
+     strikes through today's prices (it listens for legisly:sale). Until the API
+     answers, and if it fails or takes longer than SALE_WAIT_MS, the page keeps
+     today's prices and no bar. */
+  function liveSale() {
+    var bars = document.querySelectorAll('[data-sale]');
+    if (!bars.length || !window.fetch) return;
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, SALE_WAIT_MS);
+    fetch(API_ORIGIN + '/api/v1/billing/offers/current', {
+      credentials: 'omit',
+      signal: stop ? stop.signal : undefined
+    })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (body) {
+        clearTimeout(timer);
+        var sale = body && body.offer;
+        if (!sale) return;
+        bars.forEach(function (bar) {
+          bar.querySelector('[data-sale-name]').textContent = sale.name + ':';
+          bar.querySelector('[data-sale-sentence]').textContent = sale.sentence + '.';
+          bar.hidden = false;
+        });
+        document.dispatchEvent(new CustomEvent('legisly:sale', { detail: sale }));
+      })
+      .catch(function () { clearTimeout(timer); });
+  }
+
   connectApp();
   navDrawer();
   reveals();
+  liveSale();
 
   /* Pages that mutate data-plan / data-cycle after load re-run the decoration
      by dispatching this on document. */
