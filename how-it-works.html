@@ -19,48 +19,49 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
+<script src="motion.js" defer></script>
 <style>
-  .eyebrow .ico{width:14px;height:14px}
-  .steps{max-width:920px;margin:30px auto 0;position:relative}
-  .steps::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:2px;background:linear-gradient(180deg,var(--primary-2),color-mix(in srgb,var(--senate) 55%,var(--gold)));opacity:.5}
-  .step{display:grid;grid-template-columns:64px 1fr;gap:24px;margin-bottom:22px;position:relative}
-  .snum{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;box-shadow:var(--shadow);position:relative;z-index:1}
-  .scard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
-  .scard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--hero-a),var(--hero-b));opacity:0;transition:.25s}
-  .scard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .scard:hover::before{opacity:1}
-  .scard:hover .ic{transform:scale(1.1) rotate(-5deg)}
-  /* card header: icon plate + stage badge */
-  .shead{display:flex;align-items:center;gap:13px;margin-bottom:13px}
-  .stage{display:inline-block;font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:4px 11px;border-radius:999px}
-  .scard h3{font-size:21px;font-weight:700;margin-bottom:10px}
-  .scard p{font-size:14.5px;color:var(--muted);line-height:1.65}
-  .subcard{margin-top:16px;background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:12px;padding:14px 16px}
-  .subcard h4{font-size:14px;font-weight:800;margin-bottom:5px}
-  .subcard p{font-size:13px;color:var(--muted);line-height:1.55}
-  /* outcome metric chips */
-  .outcomes{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-  .ochip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--text);background:var(--surface-2);border:1px solid var(--border);padding:7px 13px 7px 9px;border-radius:999px}
-  .ochip .ck{width:18px;height:18px}
-  .ochip b{font-family:var(--display);font-weight:800;color:var(--primary)}
-  /* green soft-pill check (from features.html) */
-  .ck{width:19px;height:19px;flex:none;border-radius:50%;background:var(--assembly-soft) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%231FA85F'%20stroke-width='3.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%2012.5l4.2%204.2L19%206.5'/%3E%3C/svg%3E") center/12px no-repeat}
-  /* climax: the live-hearing payoff step */
-  .step.climax .snum{background:linear-gradient(135deg,var(--senate),var(--gold))}
-  .step.climax .scard{border-color:color-mix(in srgb,var(--senate) 30%,var(--border));background:linear-gradient(180deg,color-mix(in srgb,var(--senate) 5%,var(--surface)),var(--surface))}
-  .step.climax .scard::before{background:linear-gradient(90deg,var(--senate),var(--gold));opacity:1}
-  .step.climax .stage{color:var(--senate);background:var(--senate-soft)}
-  .climax-pin{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--display);font-weight:800;font-size:10.5px;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,var(--senate),var(--gold));padding:5px 12px;border-radius:999px}
-  .climax-pin .ico{width:13px;height:13px}
-  @media(max-width:720px){
-    /* keep the process readable: connector runs through the snum badges */
-    .steps::before{left:23px;top:24px;bottom:24px}
-    .step{grid-template-columns:46px 1fr;gap:14px}
-    .snum{width:46px;height:46px;border-radius:14px;font-size:18px}
-    .scard{padding:20px 18px}
-    .scard h3{font-size:19px}
-    .shead{gap:10px}
-    .climax-pin{margin-left:0}
+  /* Each step's number waits beside its card; the line fills as the steps go by (--p) */
+  .steps{--p:1;max-width:1080px;margin:0 auto;position:relative}
+  .steps::before,.steps::after{content:"";position:absolute;left:250px;top:40px;bottom:40px;width:3px;border-radius:3px}
+  .steps::before{background:var(--border)}
+  .steps::after{background:linear-gradient(var(--primary),var(--hero-b) 60%,var(--senate));transform:scaleY(var(--p));transform-origin:50% 0}
+  .step{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 56px;padding:26px 0;position:relative}
+  .step::before{content:"";position:absolute;z-index:1;left:242px;top:78px;width:19px;height:19px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 4px var(--primary),0 0 0 6px var(--bg)}
+  .snum{position:sticky;top:120px;align-self:start;font-family:var(--display);font-weight:800;font-size:clamp(110px,12vw,170px);line-height:.8;letter-spacing:-.06em;color:var(--primary);padding:28px 0 20px;font-variant-numeric:tabular-nums;
+    background:radial-gradient(circle,var(--primary) 2.1px,transparent 2.5px) 0 0/8px 8px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .scard{padding:38px 40px 40px;border-radius:24px}
+  .shead{display:flex;align-items:center;flex-wrap:wrap;gap:10px 13px;margin-bottom:30px}
+  .shead .ic{width:58px;height:58px;border-radius:17px}
+  .shead .ico{width:29px;height:29px}
+  .stage{font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--accent-ink);background:var(--accent-soft);padding:7px 14px;border-radius:999px}
+  .scard h3{font-size:clamp(25px,2.9vw,37px);font-weight:800;letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:14px}
+  .scard p{font-size:17px;color:var(--copy);line-height:1.65;max-width:62ch}
+  .subcard{margin-top:24px;background:var(--surface-2);border-radius:16px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--border)}
+  .subcard h4{font-size:17px;font-weight:700;letter-spacing:-.015em;color:var(--ink);margin-bottom:6px}
+  .subcard p{font-size:15.5px;line-height:1.6}
+  .outcomes{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .ochip{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;line-height:1.3;color:var(--text);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);padding:9px 15px 9px 10px;border-radius:999px}
+  .ochip .ck{margin:0}
+  .ochip b{font-family:var(--display);font-weight:800;color:var(--primary-ink)}
+  /* the last step is the one still being built */
+  .climax .snum{background-image:radial-gradient(circle,var(--senate) 2.1px,transparent 2.5px)}
+  .climax::before{box-shadow:inset 0 0 0 4px var(--senate),0 0 0 6px var(--bg)}
+  .climax .scard{background:linear-gradient(180deg,color-mix(in srgb,var(--senate) 6%,var(--surface)),var(--surface) 60%)}
+  .climax .stage{color:color-mix(in srgb,var(--senate) 64%,var(--ink));background:var(--senate-soft)}
+  @media(max-width:920px){
+    .steps::before,.steps::after{left:13px;top:30px;bottom:30px}
+    .step{grid-template-columns:1fr;padding:20px 0 20px 46px}
+    .step::before{left:5px;top:44px}
+    .snum{position:static;font-size:92px;padding:10px 0 20px;background-size:6px 6px;background-image:radial-gradient(circle,var(--primary) 1.7px,transparent 2px)}
+    .climax .snum{background-image:radial-gradient(circle,var(--senate) 1.7px,transparent 2px)}
+  }
+  @media(max-width:560px){
+    .step{padding-left:38px}
+    .scard{padding:24px 20px 26px}
+    .shead{margin-bottom:22px}
+    .scard p{font-size:16px}
+    .subcard{padding:17px 18px}
   }
 </style>
 </head>
@@ -107,7 +108,7 @@
     <p class="lede">From onboarding to client-ready reports — built for how CA lobbyists actually work.</p>
   </div>
 
-  <div class="wrap"><div class="steps">
+  <div class="wrap"><div class="steps" data-scrub="through">
     <div class="step reveal"><div class="snum">01</div><div class="scard">
       <div class="shead"><span class="ic ic-primary"><svg class="ico"><use href="#i-rocket"/></svg></span><span class="stage">Day 1</span></div>
       <h3>Onboard your firm &amp; migrate your data</h3>
@@ -164,7 +165,7 @@
     </div></div>
   </div></div>
 
-  <section class="cta-sec" style="padding-top:72px"><div class="wrap"><div class="cta-card reveal">
+  <section class="cta-sec"><div class="wrap"><div class="cta-card reveal">
     <span class="pin">14 days free · no charge today</span>
     <h2>See it running on your own bills</h2>
     <p>Sign up, import your tracking list, and the pipeline starts working — no sales call in between.</p>
