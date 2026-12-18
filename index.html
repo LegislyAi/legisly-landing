@@ -87,7 +87,7 @@
 .src-sec{padding:clamp(56px,6vw,84px) 0 0}
 .src-label{text-align:center;font-size:15px;font-weight:500;margin-bottom:26px}
 .src-grid{display:grid;grid-template-columns:repeat(4,1fr);border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),var(--shadow-1)}
-.src{display:grid;justify-items:start;gap:4px;padding:22px 22px 20px;min-width:0}
+.src{display:grid;justify-items:start;align-content:start;gap:4px;padding:22px 22px 20px;min-width:0}
 .src+.src{box-shadow:inset 1px 0 0 var(--line)}
 .src>.ico{width:24px;height:24px;margin-bottom:10px;color:var(--primary);--ico-accent:var(--accent)}
 .src b{font:600 16px/1.3 var(--display);letter-spacing:-.015em;color:var(--ink)}
@@ -264,9 +264,15 @@ mark{color:inherit;background:linear-gradient(90deg,#FFD9A8,#FFE3BE) no-repeat 0
 .ask-more{margin-top:30px;text-align:center;font-size:15.5px}
 
 @media (max-width:1180px){
+  .src{padding-inline:18px}
   .tour{gap:48px}.two{gap:48px}
   .board{left:0;margin-left:0}
   .mind-s{grid-template-columns:1fr 380px 1fr}
+}
+/* three narrow cards: the same scenes, a size smaller */
+@media (min-width:921px) and (max-width:1100px){
+  .read .plain{font-size:16.5px;min-height:88px}.quote{padding:12px 14px;font-size:13px}
+  .queue{padding-inline:16px}.qrow{padding:0 10px;font-size:13px;column-gap:6px}
 }
 @media (max-width:920px){
   .hero{padding-top:112px;--u:clamp(.42px,100vw/1400,.66px)}
@@ -299,6 +305,10 @@ mark{color:inherit;background:linear-gradient(90deg,#FFD9A8,#FFE3BE) no-repeat 0
   .num-a,.num-b{border-radius:26px;padding:26px 22px}.num-b{padding-bottom:8px}.num-b dd{min-width:118px}
   .page{padding:26px 22px}
   .safe{padding:110px 0 80px}.vault{width:280px;height:280px;margin:42px auto 48px}.vault .knob{inset:44px}
+}
+/* where a fact is wider than its cell, it takes two lines */
+@media (min-width:921px) and (max-width:1020px),(max-width:560px){
+  .src .flip{font-size:13px}.flip,.flip>span{height:40px}.flip>span{white-space:normal;text-wrap:balance}
 }
 @media (max-width:560px){
   .hero h1{font-size:clamp(42px,12.4vw,54px)}
@@ -570,9 +580,9 @@ mark{color:inherit;background:linear-gradient(90deg,#FFD9A8,#FFE3BE) no-repeat 0
 <section class="src-sec"><div class="wrap">
   <p class="src-label reveal">Connected directly to the official sources</p>
   <div class="src-grid reveal" data-live>
-    <div class="src"><svg class="ico" aria-hidden="true"><use href="#i-bill"/></svg><b>CA leginfo</b><span class="flip" aria-hidden="true"><span>AB 1997 · amended April 16</span><span>SB 1295 · amended April 9</span><span>AB 2433 · amended April 7</span><span>AB 1997 · amended April 16</span></span></div>
-    <div class="src"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><b>Assembly &amp; Senate Daily File</b><span class="flip" style="--f:.4" aria-hidden="true"><span>Natural Resources · Mon 2:30 p.m.</span><span>Judiciary · Tue 8 a.m.</span><span>Housing · Wed 9 a.m.</span><span>Natural Resources · Mon 2:30 p.m.</span></span></div>
-    <div class="src"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><b>Committee analyses</b><span class="flip" style="--f:.8" aria-hidden="true"><span>Support and opposition on record</span><span>One for every hearing</span><span>Beside the bill, not in a tab</span><span>Support and opposition on record</span></span></div>
+    <div class="src"><svg class="ico" aria-hidden="true"><use href="#i-bill"/></svg><b>CA leginfo</b><span class="flip" aria-hidden="true"><span>AB&nbsp;1997&nbsp;· amended April&nbsp;16</span><span>SB&nbsp;1295&nbsp;· amended April&nbsp;9</span><span>AB&nbsp;2433&nbsp;· amended April&nbsp;7</span><span>AB&nbsp;1997&nbsp;· amended April&nbsp;16</span></span></div>
+    <div class="src"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><b>Assembly &amp; Senate Daily File</b><span class="flip" style="--f:.4" aria-hidden="true"><span>Natural Resources&nbsp;· Mon&nbsp;2:30&nbsp;p.m.</span><span>Judiciary&nbsp;· Tue&nbsp;8&nbsp;a.m.</span><span>Housing&nbsp;· Wed&nbsp;9&nbsp;a.m.</span><span>Natural Resources&nbsp;· Mon&nbsp;2:30&nbsp;p.m.</span></span></div>
+    <div class="src"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><b>Committee analyses</b><span class="flip" style="--f:.8" aria-hidden="true"><span>Support and opposition on record</span><span>One for every hearing</span><span>Beside the&nbsp;bill, not&nbsp;in&nbsp;a&nbsp;tab</span><span>Support and opposition on record</span></span></div>
     <div class="src"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b>Legislator &amp; staff directories</b><span class="flip" style="--f:1.2" aria-hidden="true"><span>80 Assemblymembers</span><span>40 Senators</span><span>Capitol Codex staff roster</span><span>80 Assemblymembers</span></span></div>
   </div>
   <div class="ticker" data-live><div>
