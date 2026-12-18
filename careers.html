@@ -19,60 +19,73 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
+<script src="motion.js" defer></script>
 <style>
-  .eyebrow .ico{width:14px;height:14px}
+  .page-head h1{max-width:9.6em}
+  .band-in{height:clamp(280px,42vw,560px)}
+  .band-in img{object-position:50% 62%}
 
-  /* section category band — kicker + hairline (mirrors features.html .fcat-h) */
-  .band{display:flex;align-items:center;gap:14px;max-width:920px;margin:0 auto 18px}
-  .band .kicker{margin:0;white-space:nowrap}
-  .band .ln{flex:1;height:1px;background:var(--border)}
-
-  /* ---- Open roles list ---- */
-  .roles{max-width:920px;margin:0 auto}
+  /* ---- Open roles, lifted over the photo's lower edge ---- */
+  .roles-sec{position:relative;z-index:1;margin-top:-130px}
+  .roles-sec .wrap{max-width:900px}
+  .roles-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--border),var(--shadow-lift);padding:34px 40px 48px;text-align:center}
+  .roles-h{display:flex;justify-content:center}
+  .roles-h .kicker{margin:0}
+  .roles-h .ln{display:none}
   .role-list{display:flex;flex-direction:column;gap:12px}
-  .role{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
-  .role::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--hero-a),var(--hero-b));opacity:0;transition:.25s}
-  .role:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .role:hover::before{opacity:1}
-  .role:hover .chev{background:var(--primary);color:#fff;transform:translateX(3px)}
+  .role{display:flex;align-items:center;gap:18px;padding:22px 26px;text-align:left}
   .role-main{flex:1;min-width:0}
-  .role-main h3{font-size:18px;font-weight:700;line-height:1.2;margin-bottom:8px}
+  .role-main h3{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:9px}
   .role-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .rtag{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.03em;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
-  .rtag .ico{width:13px;height:13px;stroke-width:2}
-  .rtag.dept{background:var(--primary-soft);color:var(--primary)}
-  .rtag.muted{background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
-  .chev{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);color:var(--primary);transition:.2s var(--spring)}
-  .chev .ico{width:20px;height:20px;stroke-width:2.2}
+  .rtag{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+  .rtag .ico{width:14px;height:14px;stroke-width:2}
+  .rtag.dept{background:var(--primary-soft);color:var(--primary-deep)}
+  .rtag.muted{background:var(--surface-2);color:var(--copy);box-shadow:inset 0 0 0 1px var(--border)}
+  .chev{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);transition:.3s var(--ease)}
+  .role:hover .chev{background:var(--primary);color:#fff;transform:translateX(4px)}
 
-  /* ---- Designed empty state ---- */
-  .roles-empty{text-align:center;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:48px 30px;position:relative;overflow:hidden}
-  .roles-empty::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--hero-a),var(--hero-b))}
-  .empty-plate{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);--ico-accent:var(--primary);box-shadow:var(--shadow)}
-  .empty-plate .ico{width:30px;height:30px}
-  .roles-empty h3{font-size:23px;font-weight:800;margin-bottom:10px}
-  .roles-empty p{font-size:15px;color:var(--muted);line-height:1.6;max-width:480px;margin:0 auto 6px}
-  .roles-empty .subscribe{margin-top:20px}
-  .roles-empty .subscribe button{white-space:nowrap}
-  .empty-or{font-size:13px;color:var(--muted);font-weight:600;margin-top:16px}
-  .empty-or a{color:var(--primary);font-weight:700}
+  /* ---- no openings: a target that keeps looking ---- */
+  .empty-plate{position:relative;width:92px;height:92px;margin:34px auto 30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);--ico-accent:var(--primary)}
+  .empty-plate::before,.empty-plate::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--accent);animation:ping 3.2s var(--ease) infinite}
+  .empty-plate::after{animation-delay:1.6s}
+  @keyframes ping{from{opacity:.5}to{transform:scale(1.9);opacity:0}}
+  .empty-plate .ico{width:44px;height:44px;stroke-width:1.6}
+  .roles-empty h3{font-size:clamp(29px,3.6vw,44px);font-weight:800;letter-spacing:-.035em;color:var(--ink);margin-bottom:14px}
+  .roles-empty p{font-size:17px;color:var(--copy);line-height:1.65;max-width:560px;margin:0 auto}
+  .roles-empty .subscribe{margin-top:30px}
+  .roles-empty .empty-or{font-size:15.5px;margin-top:20px}
+  .empty-or a{color:var(--primary-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-  /* ---- How we hire — numbered mini-timeline ---- */
-  .hire{max-width:920px;margin:0 auto;position:relative}
-  .hire::before{content:"";position:absolute;left:27px;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,var(--primary-2),color-mix(in srgb,var(--accent) 55%,var(--gold)));opacity:.45}
-  .hstep{display:grid;grid-template-columns:56px 1fr;gap:20px;margin-bottom:16px;position:relative}
-  .hnum{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;box-shadow:var(--shadow);position:relative;z-index:1}
-  .hcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);transition:.22s}
-  .hcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .hcard h3{font-size:17px;font-weight:700;margin-bottom:6px}
-  .hcard p{font-size:14px;color:var(--muted);line-height:1.6}
+  .why{padding:120px 0 0}
+
+  /* ---- How we hire: four stops on one line, which draws across as it scrolls (--p) ---- */
+  .process{padding:124px 0 70px}
+  .hire{--p:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:54px;position:relative}
+  .hire::before,.hire::after{content:"";position:absolute;left:0;right:0;top:27px;height:3px;border-radius:3px;background:var(--border)}
+  .hire::after{background:linear-gradient(90deg,var(--primary),var(--hero-b));transform:scaleX(var(--p));transform-origin:0 50%}
+  .hstep{position:relative;z-index:1;display:flex;flex-direction:column}
+  .hnum{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em;box-shadow:0 0 0 8px var(--bg),var(--shadow);margin-left:26px}
+  .hcard{flex:1;padding:28px 26px 32px;margin-top:26px}
+  .hcard h3{font-size:22px;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin-bottom:10px}
+  .hcard p{font-size:16px;color:var(--copy);line-height:1.6}
+  @media(max-width:1000px){
+    .hire{grid-template-columns:1fr;gap:14px;max-width:640px;margin-left:auto;margin-right:auto}
+    .hire::before,.hire::after{left:27px;right:auto;top:20px;bottom:20px;width:3px;height:auto}
+    .hire::after{background:linear-gradient(var(--primary),var(--hero-b));transform:scaleY(var(--p));transform-origin:50% 0}
+    .hstep{display:grid;grid-template-columns:56px 1fr;gap:22px;align-items:start}
+    .hnum{margin:20px 0 0}
+    .hcard{margin:0;padding:24px}
+  }
   @media(max-width:560px){
-    .hire::before{left:21px}
-    .hstep{grid-template-columns:44px 1fr;gap:14px}
-    .hnum{width:44px;height:44px;border-radius:13px;font-size:17px}
-    .role{flex-direction:column;align-items:flex-start;gap:14px}
+    .roles-sec{margin-top:-70px}
+    .roles-card{padding:28px 18px 34px;border-radius:24px}
+    .why{padding-top:84px}
+    .process{padding:84px 0 50px}
+    .hire::before,.hire::after{left:21px}
+    .hstep{grid-template-columns:44px 1fr;gap:16px}
+    .hnum{width:44px;height:44px;font-size:16px}
+    .role{flex-direction:column;align-items:flex-start}
     .role .chev{align-self:flex-end}
-    .roles-empty{padding:40px 22px}
   }
 </style>
 </head>
@@ -223,9 +236,11 @@
     <p class="lede">It's ambitious, technical work — and we're looking for people who want to build something that matters for California lobbyists.</p>
   </div>
 
-  <section style="padding:30px 0 10px"><div class="wrap">
-    <div class="band reveal"><div class="kicker">Open roles</div><div class="ln"></div></div>
-    <div class="roles reveal">
+  <div class="band" data-scrub=".95 .25"><div class="band-in"><img src="img/sacramento-dusk-1600.webp" srcset="img/sacramento-dusk-800.webp 800w, img/sacramento-dusk-1600.webp 1600w" sizes="(max-width:920px) 170vw, 1300px" width="1600" height="828" loading="lazy" alt=""></div></div>
+
+  <section class="roles-sec"><div class="wrap"><div class="roles-card reveal">
+    <div class="roles-h"><div class="kicker">Open roles</div><div class="ln"></div></div>
+    <div class="roles">
       <div class="roles-empty">
         <div class="empty-plate"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div>
         <h3>No open roles right now</h3>
@@ -239,10 +254,10 @@
         <p class="empty-or">Prefer to send your resume directly? <a href="mailto:careers@legisly.ai">careers@legisly.ai</a></p>
       </div>
     </div>
-  </div></section>
+  </div></div></section>
 
-  <section style="padding:54px 0 20px"><div class="wrap">
-    <div class="center reveal"><div class="kicker">Why Legisly</div><h2 class="big">Why work at Legisly?</h2></div>
+  <section class="why"><div class="wrap">
+    <div class="center"><div class="kicker">Why Legisly</div><h2 class="big">Why work at Legisly?</h2></div>
     <div class="card-grid">
       <div class="icard reveal"><div class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></div><h4>Remote First</h4><p>Work from anywhere. We're distributed and asynchronous.</p></div>
       <div class="icard reveal"><div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></div><h4>Early Stage</h4><p>Join early and shape the product, culture, and company.</p></div>
@@ -253,9 +268,9 @@
     </div>
   </div></section>
 
-  <section style="padding:50px 0 20px"><div class="wrap">
-    <div class="center reveal"><div class="kicker">The process</div><h2 class="big">How we hire</h2><p class="sub">When roles do open, we keep it short, respectful of your time, and the same for everyone.</p></div>
-    <div class="hire" style="margin-top:34px">
+  <section class="process"><div class="wrap">
+    <div class="center"><div class="kicker">The process</div><h2 class="big">How we hire</h2><p class="sub">When roles do open, we keep it short, respectful of your time, and the same for everyone.</p></div>
+    <div class="hire" data-scrub=".82 .3">
       <div class="hstep reveal"><div class="hnum">01</div><div class="hcard">
         <h3>Apply</h3><p>Send a few lines on what you've built and why Legisly. No cover-letter rituals — we read every note.</p>
       </div></div>
@@ -271,7 +286,7 @@
     </div>
   </div></section>
 
-  <section class="cta-sec" style="padding-top:50px"><div class="wrap"><div class="cta-card reveal">
+  <section class="cta-sec"><div class="wrap"><div class="cta-card reveal">
     <span class="pin">We're always looking</span>
     <h2>Don't see the right role?</h2>
     <p>We're always looking for exceptional people. Send us your resume and tell us why you'd be a great fit.</p>

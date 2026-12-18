@@ -19,52 +19,80 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
+<script src="motion.js" defer></script>
 <style>
-  .eyebrow .ico{width:14px;height:14px}
-  /* green soft-pill check (from features.html) */
-  .ck{width:19px;height:19px;flex:none;border-radius:50%;margin-top:1px;background:var(--assembly-soft) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%231FA85F'%20stroke-width='3.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%2012.5l4.2%204.2L19%206.5'/%3E%3C/svg%3E") center/12px no-repeat}
+  /* the header stands beside a shield drawn in the site's dots (motion.js) */
+  .page-head{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr auto;column-gap:30px;align-items:start;text-align:left;padding-top:76px;padding-bottom:56px}
+  .page-head>:not(.grid-fx){grid-column:1}
+  .page-head .eyebrow{justify-self:start;grid-row:2}
+  .page-head h1{grid-row:3}
+  .page-head .lede{grid-row:4}
+  .page-head h1{margin-left:0;max-width:6.6em;font-size:clamp(44px,6vw,82px)}
+  .page-head .lede{margin-left:0;max-width:520px}
+  .page-head>.shield{grid-column:2;grid-row:1/6;justify-self:center;align-self:center;width:min(100%,520px);aspect-ratio:1;animation:none}
+  .page-head>.trust-row{grid-column:1/-1;grid-row:6}
+  .trust-row{display:grid;grid-template-columns:repeat(5,1fr);margin-top:44px;background:var(--surface);border-radius:22px;box-shadow:inset 0 0 0 1px var(--border),var(--shadow)}
+  .tpin{display:flex;align-items:center;gap:13px;padding:20px;border-left:1px solid var(--border)}
+  .tpin:first-child{border-left:0}
+  .tpin .dot{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 26%,#fff);color:#A8842A;transition:transform .5s var(--spring)}
+  .tpin:hover .dot{transform:scale(1.1) rotate(-6deg)}
+  .tpin .dot .ico{width:21px;height:21px}
+  .tpin .txt{display:flex;flex-direction:column;gap:4px}
+  .tpin .lbl{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+  .tpin .sub{font-size:14px;color:var(--copy);font-weight:500;line-height:1.2;margin:0}
 
-  /* trust badge row */
-  .trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;max-width:740px}
-  .tpin{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 15px 8px 9px;box-shadow:var(--shadow);transition:.18s}
-  .tpin:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--gold) 50%,var(--border))}
-  .tpin .dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 26%,#fff);color:#A8842A}
-  .tpin .dot .ico{width:14px;height:14px;stroke-width:2.1}
-  .tpin .lbl{font-family:var(--display);font-weight:800;font-size:12.5px;color:var(--ink);letter-spacing:.01em;line-height:1}
-  .tpin .sub{font-size:11px;color:var(--muted);font-weight:600;line-height:1;margin-top:3px}
-  .tpin .txt{display:flex;flex-direction:column}
+  .card-grid{margin-top:0}
+  .sec-band{margin:116px auto 34px;text-align:center}
+  .sec-band .k{display:block;text-wrap:balance;font-family:var(--display);font-weight:800;font-size:clamp(34px,4.8vw,64px);letter-spacing:-.035em;line-height:1.02;color:var(--ink)}
+  .sec-band .ln{display:none}
 
-  /* practice checklist cards */
-  .sec-band{display:flex;align-items:center;gap:14px;max-width:1000px;margin:64px auto 22px}
-  .sec-band .k{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-  .sec-band .ln{flex:1;height:1px;background:var(--border)}
-  .prac-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;margin:0 auto}
-  .prac{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 24px 26px;box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
-  .prac::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--hero-a),var(--hero-b));opacity:0;transition:.25s}
-  .prac:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .prac:hover::before{opacity:1}
-  .prac:hover .ic{transform:scale(1.1) rotate(-5deg)}
-  .prac-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-  .prac-h h3{font-size:17px;font-weight:700;line-height:1.15}
-  .prac ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0}
-  .prac li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;font-weight:500;line-height:1.45;color:var(--text)}
+  .prac-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .prac{padding:32px 32px 36px}
+  .prac-h{display:flex;align-items:center;gap:15px;margin-bottom:24px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+  .prac-h h3{font-size:23px;font-weight:700;letter-spacing:-.03em;line-height:1.12;color:var(--ink)}
+  .prac ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .prac li{display:flex;align-items:flex-start;gap:11px;font-size:16px;font-weight:500;line-height:1.5;color:var(--text)}
   .prac li b{font-weight:700;color:var(--ink)}
+  .play li .ck{animation:tickIn .6s var(--spring) backwards}
+  .play li:nth-child(1) .ck{animation-delay:.2s}.play li:nth-child(2) .ck{animation-delay:.3s}.play li:nth-child(3) .ck{animation-delay:.4s}.play li:nth-child(4) .ck{animation-delay:.5s}.play li:nth-child(5) .ck{animation-delay:.6s}
+  @keyframes tickIn{from{transform:scale(0) rotate(-40deg)}}
 
-  /* security specifications table */
-  .specs{max-width:760px;margin:0 auto}
-  .spec-wrap{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--surface);overflow:hidden;margin-top:24px}
-  .spec-row{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:15px 22px;border-bottom:1px solid var(--border)}
-  .spec-row:last-child{border-bottom:none}
-  .spec-row:hover{background:color-mix(in srgb,var(--primary) 4%,transparent)}
-  .spec-row dt{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.02em}
-  .spec-row dt .ico{width:17px;height:17px;color:var(--primary);--ico-accent:var(--accent);flex:none}
-  .spec-row dd{margin:0;font-size:14.5px;font-weight:700;color:var(--ink)}
-  .spec-row dd .meta{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:3px}
+  /* specifications: one line each, the value set large */
+  .specs{max-width:1000px;margin:0 auto}
+  .spec-row{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:center;padding:26px 8px;border-top:1px solid var(--border);transition:padding .5s var(--ease)}
+  .spec-row:last-child{border-bottom:1px solid var(--border)}
+  @media(hover:hover){.spec-row:hover{padding-left:22px}}
+  .spec-row dt{display:flex;align-items:center;gap:13px;font-weight:600;font-size:16.5px;color:var(--copy)}
+  .spec-row dt .ico{width:24px;height:24px;color:var(--primary);--ico-accent:var(--accent);flex:none}
+  .spec-row dd{font-family:var(--display);font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
+  .spec-row dd .meta{display:block;font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:0;line-height:1.5;color:var(--copy);margin-top:7px}
+  .cta-card h2{max-width:12.3em}
+  .cta-card p{max-width:720px}
 
-  @media(max-width:760px){
+  @media(max-width:1060px){
+    .trust-row{grid-template-columns:repeat(6,1fr)}
+    .tpin{grid-column:span 2;border-left:0}
+    .tpin:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--border)}
+    .tpin:nth-child(2),.tpin:nth-child(3),.tpin:nth-child(5){border-left:1px solid var(--border)}
+  }
+  @media(max-width:820px){
+    .page-head{display:block;text-align:center;padding-top:20px;padding-bottom:40px}
+    .page-head .shield{display:block;width:290px;margin:0 auto -8px}
+    .page-head h1,.page-head .lede{margin-left:auto}
+    .trust-row{margin-top:34px;text-align:left}
     .prac-grid{grid-template-columns:1fr}
-    .sec-band{margin-top:48px}
-    .spec-row{grid-template-columns:1fr;gap:6px;padding:15px 18px}
+    .sec-band{margin-top:84px}
+  }
+  @media(max-width:560px){
+    .trust-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tpin,.tpin:nth-child(n+4){grid-column:auto;padding:16px 14px;gap:11px;border:0;border-top:1px solid var(--border)}
+    .tpin:nth-child(-n+2){border-top:0}
+    .tpin:nth-child(even){border-left:1px solid var(--border)}
+    .tpin:nth-child(5){grid-column:1/-1}
+    .tpin .lbl{font-size:clamp(13px,3.9vw,15px);white-space:nowrap}
+    .tpin .dot{width:36px;height:36px}
+    .prac{padding:24px 20px 26px}
+    .spec-row{grid-template-columns:1fr;gap:10px;padding:22px 0}
   }
 </style>
 </head>
@@ -210,10 +238,11 @@
 
 <main>
   <div class="wrap page-head">
+    <canvas class="shield" data-dots="shield" aria-hidden="true"></canvas>
     <span class="eyebrow"><svg class="ico"><use href="#i-sparkle"/></svg>Security at Legisly</span>
     <h1>Your data security is <span class="pop">our top priority</span></h1>
     <p class="lede">We've built our platform with security as a foundational principle — not an afterthought.</p>
-    <div class="trust-row reveal" aria-label="Security highlights">
+    <div class="trust-row" aria-label="Security highlights">
       <span class="tpin"><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="txt"><span class="lbl">TLS 1.3</span><span class="sub">In transit</span></span></span>
       <span class="tpin"><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="txt"><span class="lbl">AES-256</span><span class="sub">At rest</span></span></span>
       <span class="tpin"><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><span class="txt"><span class="lbl">MFA</span><span class="sub">Admin access</span></span></span>
@@ -234,10 +263,10 @@
   </div>
 
   <div class="wrap">
-    <div class="sec-band reveal"><span class="k">How we protect your data</span><span class="ln"></span></div>
+    <div class="sec-band"><span class="k" data-words>How we protect your data</span><span class="ln"></span></div>
     <div class="prac-grid">
 
-      <div class="prac reveal">
+      <div class="prac reveal" data-play>
         <div class="prac-h"><div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Data protection</h3></div>
         <ul>
           <li><span class="ck" aria-hidden="true"></span><span><b>Encryption in transit:</b> all communications between your browser and our servers use TLS 1.3 encryption.</span></li>
@@ -247,7 +276,7 @@
         </ul>
       </div>
 
-      <div class="prac reveal">
+      <div class="prac reveal" data-play>
         <div class="prac-h"><div class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Application security</h3></div>
         <ul>
           <li><span class="ck" aria-hidden="true"></span><span>Regular security code reviews and automated vulnerability scanning</span></li>
@@ -258,7 +287,7 @@
         </ul>
       </div>
 
-      <div class="prac reveal">
+      <div class="prac reveal" data-play>
         <div class="prac-h"><div class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></div><h3>Infrastructure security</h3></div>
         <ul>
           <li><span class="ck" aria-hidden="true"></span><span>Hosted on enterprise cloud providers that hold SOC 2 Type II certification</span></li>
@@ -269,7 +298,7 @@
         </ul>
       </div>
 
-      <div class="prac reveal">
+      <div class="prac reveal" data-play>
         <div class="prac-h"><div class="ic ic-gold"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></div><h3>Access controls</h3></div>
         <ul>
           <li><span class="ck" aria-hidden="true"></span><span>Principle of least privilege for all employee access</span></li>
@@ -279,7 +308,7 @@
         </ul>
       </div>
 
-      <div class="prac reveal">
+      <div class="prac reveal" data-play>
         <div class="prac-h"><div class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></div><h3>Incident response</h3></div>
         <ul>
           <li><span class="ck" aria-hidden="true"></span><span>24/7 monitoring and alerting</span></li>
@@ -289,7 +318,7 @@
         </ul>
       </div>
 
-      <div class="prac reveal">
+      <div class="prac reveal" data-play>
         <div class="prac-h"><div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></div><h3>Compliance &amp; privacy</h3></div>
         <ul>
           <li><span class="ck" aria-hidden="true"></span><span>Working toward SOC 2 Type II certification — currently in progress</span></li>
@@ -302,8 +331,8 @@
     </div>
   </div>
 
-  <div class="wrap" style="padding-top:64px">
-    <div class="sec-band reveal"><span class="k">Security specifications</span><span class="ln"></span></div>
+  <div class="wrap">
+    <div class="sec-band"><span class="k" data-words>Security specifications</span><span class="ln"></span></div>
     <div class="specs">
       <dl class="spec-wrap reveal">
         <div class="spec-row"><dt><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>In transit</dt><dd>TLS 1.3<span class="meta">All browser-to-server traffic encrypted end to end</span></dd></div>
@@ -315,7 +344,7 @@
     </div>
   </div>
 
-  <section class="cta-sec" style="padding:72px 0 90px"><div class="wrap"><div class="cta-card reveal">
+  <section class="cta-sec"><div class="wrap"><div class="cta-card reveal">
     <span class="pin">Responsible disclosure</span>
     <h2>Found a vulnerability? Tell us.</h2>
     <p>We welcome security researchers to report issues responsibly. Email <a href="mailto:security@legisly.ai" style="color:#fff;text-decoration:underline">security@legisly.ai</a> with the details — we investigate every report and won't take legal action against researchers who follow responsible disclosure practices. Evaluating enterprise security requirements? Ask us for our security overview.</p>

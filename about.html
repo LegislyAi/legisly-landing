@@ -19,98 +19,89 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
+<script src="motion.js" defer></script>
 <style>
-  .eyebrow .ico{width:14px;height:14px}
+  /* the opening statement inks in as it is read (motion.js) */
+  .prose-lead{max-width:1000px;margin:0 auto;padding:0 0 84px}
+  .prose-lead .intro{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.2vw,44px);line-height:1.22;letter-spacing:-.032em;color:var(--ink);text-wrap:pretty}
+  .prose-lead .w{opacity:calc(.26 + .74*var(--ink,0))}
+  .prose-lead .intro .muted{color:var(--primary)}
+  .band-in{height:clamp(320px,50vw,660px)}
 
-  /* shared section heading */
-  .about-wrap{max-width:1000px;margin:0 auto}
-  .sec{margin-top:64px}
-  .sec-h{text-align:center;max-width:680px;margin:0 auto 30px}
-  .sec-h h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
-  .sec-h p{font-size:15.5px;color:var(--muted);line-height:1.6;margin-top:12px}
+  /* four facts, lifted over the photo's lower edge */
+  .stat-band{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:1;margin:-96px auto 0;max-width:1100px}
+  .stat-card{padding:26px 24px 28px}
+  .stat-card .ic{margin-bottom:34px}
+  .stat-card .k{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.025em;line-height:1.12;color:var(--ink)}
+  .stat-card .l{font-size:15.5px;color:var(--copy);font-weight:500;line-height:1.5;margin-top:9px}
 
-  /* intro prose */
-  .prose-lead{max-width:760px;margin:0 auto;text-align:center}
-  .prose-lead .intro{font-size:clamp(18px,2.2vw,21px);line-height:1.65;color:var(--text);font-weight:500}
-  .prose-lead .intro .muted{color:var(--muted)}
+  .sec{margin-top:124px}
+  .sec-h{text-align:center;max-width:760px;margin:0 auto 48px}
+  .sec-h h2{font-size:clamp(34px,4.8vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--ink)}
+  .sec-h p{font-size:clamp(16.5px,1.4vw,19px);color:var(--copy);line-height:1.65;margin-top:20px;font-weight:500}
 
-  /* stats / credibility band */
-  .stat-band{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1000px;margin:38px auto 0}
-  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 22px;box-shadow:var(--shadow);transition:.22s;text-align:left}
-  .stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .stat-card:hover .ic{transform:scale(1.1) rotate(-5deg)}
-  .stat-card .ic{width:40px;height:40px;border-radius:12px;margin-bottom:13px}
-  .stat-card .ic .ico{width:20px;height:20px}
-  .stat-card .k{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.18;color:var(--ink)}
-  .stat-card .l{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45;margin-top:6px}
+  /* mission: said once, large, beside the orb */
+  .mission{position:relative;overflow:hidden;isolation:isolate;background:var(--dark);border-radius:var(--radius-lg);padding:clamp(48px,7vw,100px) clamp(24px,6vw,84px);box-shadow:var(--shadow-lift)}
+  .mission canvas{position:absolute;z-index:-1;right:-270px;top:50%;width:780px;height:780px;transform:translateY(-50%);pointer-events:none}
+  .mission .ic{width:60px;height:60px;border-radius:17px;margin-bottom:34px}
+  .mission .ic .ico{width:30px;height:30px}
+  .mission .ek{font-family:var(--display);font-weight:700;font-size:16px;color:var(--hero-b);margin-bottom:16px}
+  .mission p{font-family:var(--display);font-weight:700;font-size:clamp(25px,3.3vw,45px);line-height:1.16;color:#fff;letter-spacing:-.035em;max-width:17em}
+  .mission p .pop{color:var(--hero-b)}
 
-  /* mission — centered brand-thesis panel */
-  .mission{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 4%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:24px;padding:48px 40px;max-width:860px;margin:0 auto;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
-  .mission::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--hero-a),var(--hero-b))}
-  .mission .ic{width:56px;height:56px;border-radius:16px;margin:0 auto 20px}
-  .mission .ic .ico{width:28px;height:28px}
-  .mission .ek{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-  .mission p{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,27px);line-height:1.35;color:var(--ink);letter-spacing:-.01em;max-width:680px;margin:0 auto}
-  .mission p .pop{color:var(--primary)}
+  /* legacy tools lie flat; Legisly stands in front */
+  .compare{display:grid;grid-template-columns:1fr 1.14fr;align-items:center;max-width:1080px;margin:0 auto}
+  .ccol{padding:38px 36px 42px}
+  .ccol.legacy{background:color-mix(in srgb,var(--border) 46%,var(--bg));border-radius:26px 0 0 26px;padding-right:60px}
+  .ccol.legisly{position:relative;background:var(--surface);border-radius:28px;margin-left:-24px;padding:52px 46px 56px;box-shadow:inset 0 0 0 2px var(--primary),var(--shadow-lift)}
+  .ctag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;margin-bottom:22px}
+  .legacy .ctag{background:color-mix(in srgb,var(--muted) 20%,transparent);color:var(--copy)}
+  .legisly .ctag{background:var(--primary-soft);color:var(--primary-deep)}
+  .ccol h3{font-size:clamp(23px,2.3vw,30px);font-weight:800;letter-spacing:-.03em;margin-bottom:24px;color:var(--ink)}
+  .clist{list-style:none;display:flex;flex-direction:column;gap:16px}
+  .clist li{display:flex;align-items:flex-start;gap:12px;font-size:16.5px;line-height:1.5;font-weight:500;color:var(--text)}
+  .legacy li{color:var(--copy)}
+  .clist .m{width:22px;height:22px;flex:none;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--senate) 14%,transparent);color:var(--senate)}
+  .clist .m::before{content:"";width:10px;height:2px;border-radius:2px;background:currentColor}
+  .clist .ck{width:22px;height:22px}
+  .play .clist .ck{animation:tickIn .6s var(--spring) backwards}
+  .play .clist li:nth-child(1) .ck{animation-delay:.3s}.play .clist li:nth-child(2) .ck{animation-delay:.42s}.play .clist li:nth-child(3) .ck{animation-delay:.54s}.play .clist li:nth-child(4) .ck{animation-delay:.66s}.play .clist li:nth-child(5) .ck{animation-delay:.78s}
+  @keyframes tickIn{from{transform:scale(0) rotate(-40deg)}}
 
-  /* problem vs solution — two-column contrast */
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px;margin:0 auto}
-  .ccol{border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow)}
-  .ccol.legacy{background:var(--surface-2);border:1px solid var(--border)}
-  .ccol.legisly{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 6%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--primary) 26%,var(--border))}
-  .ccol .ctag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:16px}
-  .ccol.legacy .ctag{background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--muted)}
-  .ccol.legisly .ctag{background:var(--primary-soft);color:var(--primary)}
-  .ccol h3{font-size:19px;font-weight:800;margin-bottom:14px}
-  .clist{list-style:none;display:flex;flex-direction:column;gap:13px}
-  .clist li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px;line-height:1.5;font-weight:500;color:var(--text)}
-  .clist .m{width:20px;height:20px;flex:none;margin-top:1px;border-radius:50%;display:grid;place-items:center}
-  .clist .m.bad{background:color-mix(in srgb,var(--senate) 12%,transparent);color:var(--senate)}
-  .clist .m.bad::before{content:"";width:9px;height:2px;border-radius:2px;background:currentColor}
-  .ck{width:20px;height:20px;flex:none;border-radius:50%;margin-top:1px;background:var(--assembly-soft) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%231FA85F'%20stroke-width='3.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%2012.5l4.2%204.2L19%206.5'/%3E%3C/svg%3E") center/12px no-repeat}
+  .sol-grid,.team-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .scard,.vcard,.tcard{padding:30px 30px 34px}
+  :is(.scard,.vcard,.tcard) .ic{margin-bottom:40px}
+  :is(.scard,.vcard,.tcard) h4{font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.14;color:var(--ink);margin-bottom:10px}
+  :is(.scard,.vcard,.tcard) p{font-size:16px;color:var(--copy);line-height:1.6}
+  .team-note{text-align:center;font-size:18px;color:var(--text);line-height:1.6;max-width:620px;margin:40px auto 0;font-weight:600}
 
-  /* solution feature grid */
-  .sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:0 auto}
-  .scard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
-  .scard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--hero-a),var(--hero-b));opacity:0;transition:.25s}
-  .scard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .scard:hover::before{opacity:1}
-  .scard:hover .ic{transform:scale(1.1) rotate(-5deg)}
-  .scard .ic{width:46px;height:46px;border-radius:13px;margin-bottom:14px}
-  .scard .ic .ico{width:23px;height:23px}
-  .scard h4{font-size:16px;font-weight:700;margin-bottom:7px;line-height:1.2}
-  .scard p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0}
-
-  /* values */
-  .values{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:840px;margin:0 auto}
-  .vcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);transition:.22s}
-  .vcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .vcard .ic{width:42px;height:42px;border-radius:12px;margin-bottom:12px}
-  .vcard .ic .ico{width:21px;height:21px}
-  .vcard:hover .ic{transform:scale(1.1) rotate(-5deg)}
-  .vcard h4{font-size:16px;font-weight:700;margin-bottom:7px}
-  .vcard p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0}
-
-  /* team — honest expertise/role cards */
-  .team-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:0 auto}
-  .tcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow);transition:.22s;text-align:center}
-  .tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
-  .tcard:hover .ic{transform:scale(1.1) rotate(-5deg)}
-  .tcard .ic{width:50px;height:50px;border-radius:14px;margin:0 auto 14px}
-  .tcard .ic .ico{width:25px;height:25px}
-  .tcard h4{font-size:16.5px;font-weight:700;margin-bottom:8px}
-  .tcard p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0}
-  .team-note{text-align:center;font-size:14.5px;color:var(--muted);line-height:1.6;max-width:620px;margin:24px auto 0;font-weight:500}
-
-  @media(max-width:860px){
-    .stat-band{grid-template-columns:1fr 1fr}
-    .sol-grid,.team-row{grid-template-columns:1fr}
+  @media(max-width:920px){
+    .stat-band{grid-template-columns:1fr 1fr;margin-top:-70px}
+    .sol-grid{grid-template-columns:1fr 1fr}
+    .team-row{grid-template-columns:1fr}
     .compare{grid-template-columns:1fr}
-    .mission{padding:38px 24px}
+    .ccol.legacy{border-radius:26px 26px 0 0;padding:32px 30px 56px}
+    .ccol.legisly{margin:-26px 0 0;padding:38px 30px 42px}
+    .mission canvas{width:560px;height:560px;right:-220px;top:0;transform:translateY(-34%)}
+    :is(.scard,.vcard,.tcard) .ic{margin-bottom:26px}
   }
-  @media(max-width:560px){
-    .stat-band{grid-template-columns:1fr}
-    .values{grid-template-columns:1fr}
+  @media(max-width:620px){
+    .prose-lead{padding-bottom:52px}
+    .sec{margin-top:84px}
+    .sec-h{margin-bottom:34px}
+    .stat-band{gap:10px;margin-top:-54px}
+    .stat-card{padding:20px 18px 22px}
+    .stat-card .ic{width:44px;height:44px;border-radius:13px;margin-bottom:20px}
+    .stat-card .k{font-size:18px}
+    .stat-card .l{font-size:14.5px}
+    .sol-grid,.values{grid-template-columns:1fr}
+    .scard,.vcard,.tcard{padding:24px 22px 26px}
+    .ccol.legacy{padding:28px 22px 52px}
+    .ccol.legisly{padding:32px 22px 34px}
+    .clist li{font-size:16px}
+    .mission{border-radius:24px;padding-top:170px}
+    .mission canvas{width:430px;height:430px;right:-120px;transform:translateY(-38%)}
   }
 </style>
 </head>
@@ -261,21 +252,27 @@
     <p class="lede">Purpose-built for California lobbying firms.</p>
   </div>
 
-  <div class="wrap reveal">
-    <div class="prose-lead">
-      <p class="intro">California's legislative landscape moves fast. Every session, thousands of bills are introduced across Sacramento and Washington — each one potentially affecting your clients. Your firm needs tools that keep pace. <span class="muted">Legacy platforms weren't built for how modern lobbying firms actually work.</span></p>
+  <div class="wrap">
+    <div class="prose-lead" data-scrub=".64 .14" data-ink-scene>
+      <p class="intro" data-ink>California's legislative landscape moves fast. Every session, thousands of bills are introduced across Sacramento and Washington — each one potentially affecting your clients. Your firm needs tools that keep pace. <span class="muted">Legacy platforms weren't built for how modern lobbying firms actually work.</span></p>
     </div>
 
+  </div>
+
+  <div class="band" data-scrub=".95 .25"><div class="band-in"><img src="img/capitol-avenue-1800.webp" srcset="img/capitol-avenue-900.webp 900w, img/capitol-avenue-1800.webp 1800w" sizes="(max-width:920px) 150vw, 1300px" width="1800" height="1056" loading="lazy" alt=""></div></div>
+
+  <div class="wrap">
     <div class="stat-band">
-      <div class="stat-card"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><div class="k">The whole CA legislature</div><div class="l">Every bill, hearing, legislator, and committee in one place</div></div>
-      <div class="stat-card"><span class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div class="k">AI on every bill</div><div class="l">A plain-English summary and amendment analysis, on all of them</div></div>
-      <div class="stat-card"><span class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><div class="k">Live today</div><div class="l">Firms are onboarding now — no waitlist</div></div>
-      <div class="stat-card"><span class="ic ic-gold"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><div class="k">14-day free trial</div><div class="l">No charge today, cancel anytime during the trial</div></div>
+      <div class="stat-card reveal"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><div class="k">The whole CA legislature</div><div class="l">Every bill, hearing, legislator, and committee in one place</div></div>
+      <div class="stat-card reveal"><span class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div class="k">AI on every bill</div><div class="l">A plain-English summary and amendment analysis, on all of them</div></div>
+      <div class="stat-card reveal"><span class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><div class="k">Live today</div><div class="l">Firms are onboarding now — no waitlist</div></div>
+      <div class="stat-card reveal"><span class="ic ic-gold"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><div class="k">14-day free trial</div><div class="l">No charge today, cancel anytime during the trial</div></div>
     </div>
   </div>
 
   <section class="sec"><div class="wrap reveal">
     <div class="mission">
+      <canvas data-dots="orb" aria-hidden="true"></canvas>
       <span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span>
       <div class="ek">Our mission</div>
       <p>Give California lobbying firms the most powerful policy intelligence platform available — <span class="pop">real-time hearing intelligence, AI-powered analysis, and branded client portals</span> that make your firm indispensable.</p>
@@ -283,11 +280,11 @@
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-h reveal">
-      <h2>Legacy tools vs. Legisly</h2>
+    <div class="sec-h">
+      <h2 data-words>Legacy tools vs. Legisly</h2>
       <p>Existing legislative trackers were built in a different era. Here's the gap between what they deliver and what modern firms — and their clients — now expect.</p>
     </div>
-    <div class="compare reveal">
+    <div class="compare reveal" data-play>
       <div class="ccol legacy">
         <span class="ctag">Legacy &amp; manual tools</span>
         <h3>Built for a different era</h3>
@@ -314,47 +311,47 @@
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-h reveal">
-      <h2>Our solution</h2>
+    <div class="sec-h">
+      <h2 data-words>Our solution</h2>
       <p>One integrated platform covering the California legislature — purpose-built to serve CA lobbying firms end to end.</p>
     </div>
-    <div class="sol-grid reveal">
-      <div class="scard"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-bill"/></svg></span><h4>CA bill tracking</h4><p>Keyword and semantic search across the legislature, fed by automated data pipelines.</p></div>
-      <div class="scard"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><h4>Client &amp; position management</h4><p>Organize clients, positions, and stakeholders in a CRM built for lobbying.</p></div>
-      <div class="scard"><span class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-report"/></svg></span><h4>Branded reports &amp; portal</h4><p>Professional branded client reports and a white-labeled Client Intelligence Portal.</p></div>
-      <div class="scard"><span class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span><h4>AI assistant</h4><p>Bill summaries, position drafting, and impact analysis in plain English.</p></div>
-      <div class="scard"><span class="ic ic-live"><svg class="ico" aria-hidden="true"><use href="#i-live"/></svg></span><h4>Live hearing intelligence</h4><p>Real-time transcription with AI-generated summaries and vote detection.</p></div>
-      <div class="scard"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><h4>Regulatory &amp; compliance</h4><p>CA regulatory tracking, budget tracking, and FPPC compliance in one view.</p></div>
+    <div class="sol-grid">
+      <div class="scard reveal"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-bill"/></svg></span><h4>CA bill tracking</h4><p>Keyword and semantic search across the legislature, fed by automated data pipelines.</p></div>
+      <div class="scard reveal"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><h4>Client &amp; position management</h4><p>Organize clients, positions, and stakeholders in a CRM built for lobbying.</p></div>
+      <div class="scard reveal"><span class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-report"/></svg></span><h4>Branded reports &amp; portal</h4><p>Professional branded client reports and a white-labeled Client Intelligence Portal.</p></div>
+      <div class="scard reveal"><span class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span><h4>AI assistant</h4><p>Bill summaries, position drafting, and impact analysis in plain English.</p></div>
+      <div class="scard reveal"><span class="ic ic-live"><svg class="ico" aria-hidden="true"><use href="#i-live"/></svg></span><h4>Live hearing intelligence</h4><p>Real-time transcription with AI-generated summaries and vote detection.</p></div>
+      <div class="scard reveal"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><h4>Regulatory &amp; compliance</h4><p>CA regulatory tracking, budget tracking, and FPPC compliance in one view.</p></div>
     </div>
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-h reveal">
-      <h2>Our values</h2>
+    <div class="sec-h">
+      <h2 data-words>Our values</h2>
       <p>The principles behind every product decision we make.</p>
     </div>
-    <div class="values reveal">
-      <div class="vcard"><div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></div><h4>Built for Lobbyists</h4><p>Every feature is designed for how California lobbying firms actually work — not generic "legislative tracking."</p></div>
-      <div class="vcard"><div class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div><h4>Real-Time Intelligence</h4><p>Live hearing transcription, instant alerts, and AI analysis — because in Sacramento, timing is everything.</p></div>
-      <div class="vcard"><div class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></div><h4>Client-First Design</h4><p>Branded portals, professional reports, and tools that make your firm look exceptional to every client.</p></div>
-      <div class="vcard"><div class="ic ic-live"><svg class="ico" aria-hidden="true"><use href="#i-cycle"/></svg></div><h4>Seamless Migration</h4><p>Switch from any legacy system without losing your client history, positions, or data.</p></div>
+    <div class="values">
+      <div class="vcard reveal"><div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></div><h4>Built for Lobbyists</h4><p>Every feature is designed for how California lobbying firms actually work — not generic "legislative tracking."</p></div>
+      <div class="vcard reveal"><div class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div><h4>Real-Time Intelligence</h4><p>Live hearing transcription, instant alerts, and AI analysis — because in Sacramento, timing is everything.</p></div>
+      <div class="vcard reveal"><div class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></div><h4>Client-First Design</h4><p>Branded portals, professional reports, and tools that make your firm look exceptional to every client.</p></div>
+      <div class="vcard reveal"><div class="ic ic-live"><svg class="ico" aria-hidden="true"><use href="#i-cycle"/></svg></div><h4>Seamless Migration</h4><p>Switch from any legacy system without losing your client history, positions, or data.</p></div>
     </div>
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-h reveal">
-      <h2>The team</h2>
+    <div class="sec-h">
+      <h2 data-words>The team</h2>
       <p>Legisly is built by people who know both sides of the work — the California legislative process and the technology required to deliver real-time intelligence at scale.</p>
     </div>
-    <div class="team-row reveal">
-      <div class="tcard"><div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></div><h4>Capitol insiders</h4><p>Deep working knowledge of the California legislative process, hearings, and how Sacramento really moves.</p></div>
-      <div class="tcard"><div class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></div><h4>AI engineers</h4><p>Builders focused on real-time transcription, AI analysis, and intelligence delivered at scale.</p></div>
-      <div class="tcard"><div class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></div><h4>Lobbying operators</h4><p>Grounded in how firms manage clients, positions, and reporting day to day.</p></div>
+    <div class="team-row">
+      <div class="tcard reveal"><div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></div><h4>Capitol insiders</h4><p>Deep working knowledge of the California legislative process, hearings, and how Sacramento really moves.</p></div>
+      <div class="tcard reveal"><div class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></div><h4>AI engineers</h4><p>Builders focused on real-time transcription, AI analysis, and intelligence delivered at scale.</p></div>
+      <div class="tcard reveal"><div class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></div><h4>Lobbying operators</h4><p>Grounded in how firms manage clients, positions, and reporting day to day.</p></div>
     </div>
     <p class="team-note reveal">We're based in California and laser-focused on capturing the CA market.</p>
   </div></section>
 
-  <section class="cta-sec" style="padding-top:72px"><div class="wrap"><div class="cta-card reveal">
+  <section class="cta-sec"><div class="wrap"><div class="cta-card reveal">
     <span class="pin">14 days free · no charge today</span>
     <h2>Ready to see Legisly in action?</h2>
     <p>Start your free trial, or have us walk your firm through it first.</p>
