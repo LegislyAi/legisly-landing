@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-<meta name="description" content="Answers to common questions about Legisly — pricing, launch timeline, coverage, and security.">
+<meta name="description" content="Answers to common questions about Legisly — pricing, free trial, coverage, and security.">
 <meta property="og:title" content="FAQ — Legisly">
-<meta property="og:description" content="Answers to common questions about Legisly — pricing, launch timeline, coverage, and security.">
+<meta property="og:description" content="Answers to common questions about Legisly — pricing, free trial, coverage, and security.">
 <meta property="og:image" content="https://legisly.ai/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,111 +21,21 @@
 <script src="site.js" defer></script>
 <script src="motion.js" defer></script>
 <style>
-  .page-head{padding-bottom:40px}
-  .fcat .faq-list{max-width:none;margin:0;width:100%}
-  .faq .ans .bul{gap:11px;margin-top:14px}
-  .faq .ans .bul span{display:flex;align-items:flex-start;gap:11px;color:var(--text);font-weight:500;line-height:1.5}
-  .faq .ans .bul span::before{content:none}
+.q-head{padding-bottom:110px}.q-head h1{max-width:14ch}
+.q-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:88px;align-items:start;padding-bottom:40px}
+.q-side{position:sticky;top:104px;display:grid;gap:2px;--at:0}
+.q-side a{display:flex;align-items:center;height:48px;padding:0 16px 0 46px;border-radius:15px;font-size:16px;font-weight:500;color:var(--copy);text-decoration:none;transition:color .3s}.q-side a:hover{color:var(--ink)}.q-side a.on{color:var(--ink);font-weight:600}
+.q-side::before{content:"";position:absolute;left:0;right:0;top:0;height:48px;border-radius:15px;background:var(--surface);box-shadow:var(--shadow-1);transform:translateY(calc(var(--at)*50px));transition:transform .6s var(--ease);z-index:-1}
+.q-side::after{content:"";position:absolute;left:14px;top:13px;width:22px;height:22px;background:url(img/sphere-teal.webp) center/contain no-repeat;transform:translateY(calc(var(--at)*50px)) rotate(calc(var(--at)*180deg));transition:transform .6s var(--ease)}
+.q-group{padding:0 0 64px;scroll-margin-top:104px}.q-group h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:22px}
+.q-group .faq-list{border:0;display:grid;gap:10px}
+.q-group .faq{border:0;border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s}
+.q-group .faq summary{padding:21px 22px 21px 26px;font-size:18px}.q-group .faq .ans{padding:0 74px 26px 26px}
+.q-group .faq[open]{box-shadow:inset 0 0 0 1px var(--line),0 34px 60px -38px rgba(110,44,8,.5)}
+@media (max-width:920px){.q-head{padding-bottom:64px}.q-grid{grid-template-columns:minmax(0,1fr);gap:26px}.q-side{display:none}.q-group{padding-bottom:40px}}
+@media (max-width:560px){.q-group .faq summary{padding:18px 16px 18px 18px;font-size:16.5px}.q-group .faq .ans{padding:0 18px 22px}}
 </style>
-</head>
-<body>
-<div class="noise"></div>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M15 12h-5" stroke="var(--ico-accent, currentColor)" /><path d="M15 8h-5" stroke="var(--ico-accent, currentColor)" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol>
-  <symbol id="i-live" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" /><path d="M19.075 4.933a10 10 0 0 1 0 14.134" /><path d="M4.925 19.067a10 10 0 0 1 0-14.134" /><path d="M7.753 16.239a6 6 0 0 1 0-8.478" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="1.6" fill="var(--ico-accent, currentColor)" stroke="none" /></symbol>
-  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 18v-1" stroke="var(--ico-accent, currentColor)" /><path d="M12 18v-6" stroke="var(--ico-accent, currentColor)" /><path d="M16 18v-3" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" stroke="var(--ico-accent, currentColor)" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="var(--ico-accent, currentColor)" /><circle cx="9" cy="7" r="4" /></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="m9 16 2 2 4-4" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" stroke="var(--ico-accent, currentColor)" /><path d="M22 4h-4" stroke="var(--ico-accent, currentColor)" /><circle cx="4" cy="20" r="2" /></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" stroke="var(--ico-accent, currentColor)" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" stroke="var(--ico-accent, currentColor)" /><path d="M2 12h20" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" stroke="var(--ico-accent, currentColor)" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" stroke="var(--ico-accent, currentColor)" /><path d="M10 22h4" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-chart-up" viewBox="0 0 24 24"><path d="M16 7h6v6" stroke="var(--ico-accent, currentColor)" /><path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
-  <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" stroke="var(--ico-accent, currentColor)" /><path d="M9 13v2" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" stroke="var(--ico-accent, currentColor)" /><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" stroke="var(--ico-accent, currentColor)" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
-  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" stroke="var(--ico-accent, currentColor)" /><line x1="6" x2="6.01" y1="18" y2="18" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".8" fill="var(--ico-accent, currentColor)" stroke="none" /></symbol>
-  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" stroke="var(--ico-accent, currentColor)" /></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M22 8c0-2.3-.8-4.3-2-6" stroke="var(--ico-accent, currentColor)" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /><path d="M4 2C2.8 3.7 2 5.7 2 8" stroke="var(--ico-accent, currentColor)" /></symbol>
-</svg>
-
-<nav><div class="wrap nav-in">
-  <a class="logo" href="index.html"><img class="mark" src="logo-mark.svg" alt="" width="38" height="38"><span>legisly<span class="est">Know everything.</span></span></a>
-  <div class="nav-links">
-    <a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="about.html">About</a>
-    <a class="nav-login" data-app="login" href="https://app.legisly.ai/auth/login">Log in</a><a class="nav-cta" data-app="register" href="https://app.legisly.ai/auth/register">Start free trial</a>
-  </div>
-  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-</div></nav>
-
-<main>
-  <div class="wrap page-head">
-    <span class="eyebrow"><svg class="ico"><use href="#i-sparkle"/></svg>Frequently asked questions</span>
-    <h1>Everything you need <span class="pop">to know</span></h1>
-    <p class="lede">Answers about Legisly — coverage, migration, security, and launch.</p>
-  </div>
-
-  <div class="wrap">
-
-    <section class="fcat">
-      <div class="fcat-h"><span class="k">Product &amp; coverage</span><span class="ln"></span></div>
-      <div class="faq-list">
-        <details class="faq reveal" open><summary>What is Legisly?<span class="tw">+</span></summary><div class="ans"><p>Legisly is a legislative tracking platform purpose-built for California lobbying firms. It covers the California legislature in a single integrated platform, and every bill arrives with an AI-written summary and amendment analysis.</p><p>Shipped today: keyword and semantic bill search, tracking and positions, notes and assignments, a review inbox, engagements and time tracking, alerts by in-app, email, SMS and web push, hearings, legislators, committees, client reports, and a branded Client Intelligence Portal. On Intelligence and Team you also get the agentic AI assistant, bill and review recommendations, outreach targeting, and gut-and-amend detection.</p><p>On the roadmap: live hearing capture and transcription, calendar sync, regulatory tracking, budget tracking, and FPPC compliance.</p></div></details>
-        <details class="faq reveal"><summary>Who is Legisly for?<span class="tw">+</span></summary><div class="ans"><p>Legisly is purpose-built for California lobbying firms and government affairs professionals, including:</p><div class="bul"><span><span class="ck" aria-hidden="true"></span>Solo lobbyists and small lobbying firms</span><span><span class="ck" aria-hidden="true"></span>Mid-size and large CA lobbying firms</span><span><span class="ck" aria-hidden="true"></span>Government affairs consultancies</span><span><span class="ck" aria-hidden="true"></span>Trade associations with CA legislative priorities</span><span><span class="ck" aria-hidden="true"></span>Corporate government relations teams focused on Sacramento</span></div></div></details>
-        <details class="faq reveal"><summary>What jurisdictions do you cover?<span class="tw">+</span></summary><div class="ans"><p>Legisly covers the California legislature via leginfo.legislature.ca.gov — every bill, amendment, vote, committee analysis, hearing, legislator, and committee. Bill search is both keyword and semantic.</p><p>Local government and multi-state coverage are planned for future phases. Today the ingested dataset is the California legislature; the AI assistant on Intelligence and Team can web-search beyond it.</p></div></details>
-      </div>
-    </section>
-
-    <section class="fcat">
-      <div class="fcat-h"><span class="k">Platform &amp; intelligence</span><span class="ln"></span></div>
-      <div class="faq-list">
-        <details class="faq reveal"><summary>What is Live Hearing Intelligence?<span class="tw">+</span></summary><div class="ans"><p><span class="soon">Coming soon</span> This one is in development, not shipped. The plan: capture and transcribe CA legislative hearings in real time with speaker identification and timestamp linking, then generate hearing summaries, extract key moments, detect votes, and score relevance per client.</p><p>What you get today is the hearing schedule from the Assembly and Senate daily file, committee analyses, and the support/opposition register for each bill.</p></div></details>
-        <details class="faq reveal"><summary>What is the Client Intelligence Portal?<span class="tw">+</span></summary><div class="ans"><p>The Client Intelligence Portal is a white-labeled, read-only login that you give to your clients. Each client sees a live bill status dashboard, hearing alerts, position notes from their lobbyist, and a legislative calendar filtered to their issues.</p><p>The portal is branded per firm (your branding, not Legisly's), and a WYSIWYG builder lets you customize what each client sees.</p></div></details>
-        <details class="faq reveal"><summary>Can I migrate from my current tools?<span class="tw">+</span></summary><div class="ans"><p>Yes. Legisly includes a Data Migration Wizard that imports your client bill lists, positions, tags, notes, and historical tracking data via CSV/Excel. We support imports from any legacy legislative tracking system.</p><p>Your firm can switch without losing any client history or data.</p></div></details>
-      </div>
-    </section>
-
-    <section class="fcat">
-      <div class="fcat-h"><span class="k">Security &amp; compliance</span><span class="ln"></span></div>
-      <div class="faq-list">
-        <details class="faq reveal"><summary>Is my data secure?<span class="tw">+</span></summary><div class="ans"><p>Absolutely. Legisly uses multi-tenant architecture with strict firm and client separation. We use bank-level encryption for all data in transit and at rest. Client positions, internal memos, and firm data are never shared between tenants.</p><p>Enterprise plans include SSO/OAuth and role-based access control. See our <a href="security.html">Security page</a> for details.</p></div></details>
-        <details class="faq reveal"><summary>What will FPPC compliance tracking include?<span class="tw">+</span></summary><div class="ans"><p><span class="soon">Coming soon</span> FPPC compliance is on the roadmap, not in the product yet. The plan is contribution tracking, 460/496 form workflows, a fundraising activity log per client, and deadline alerts for filing dates.</p></div></details>
-      </div>
-    </section>
-
-    <section class="fcat">
-      <div class="fcat-h"><span class="k">Pricing &amp; launch</span><span class="ln"></span></div>
-      <div class="faq-list">
-        <details class="faq reveal"><summary>Can I try Legisly before committing?<span class="tw">+</span></summary><div class="ans"><p>Yes — every plan starts with a 14-day free trial. A card is required to begin, but nothing is charged today; the first payment lands when the trial ends, and you can cancel any time before that.</p><p>There is no sales call in the way: pick a plan, enter a card, and your workspace is provisioned automatically. If you would rather be walked through it, book a 30-minute demo and we will set your firm up together.</p></div></details>
-        <details class="faq reveal"><summary>How do I get in touch?<span class="tw">+</span></summary><div class="ans"><p>Email us at <a href="mailto:contact@legisly.ai">contact@legisly.ai</a> or visit our <a href="contact.html">Contact page</a>. We respond to all inquiries within 24 hours.</p></div></details>
-      </div>
-    </section>
-
-  </div>
-
-  <section class="cta-sec"><div class="wrap"><div class="cta-card reveal">
-    <span class="pin">We're happy to help</span>
-    <h2>Still have questions?</h2>
-    <p>Get in touch and we'll get back to you within 24 hours.</p>
-    <a class="btn primary" href="contact.html">Contact Us →</a>
-  </div></div></section>
-</main>
-
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div class="foot-brand"><a class="logo" href="index.html"><img class="mark" src="logo-mark.svg" alt="" width="38" height="38"><span>legisly<span class="est">Know everything.</span></span></a><p>Legislative tracking with an AI summary on every bill, purpose-built for California lobbying firms.</p></div>
-    <div class="foot-col"><h4>Product</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="how-it-works.html">How It Works</a><a href="faq.html">FAQ</a><a href="https://calendly.com/legislyca/legisly-demo?month=2026-06" target="_blank" rel="noopener">Book a Demo</a></div>
-    <div class="foot-col"><h4>Company</h4><a href="about.html">About</a><a href="blog.html">Blog</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
-    <div class="foot-col"><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a></div>
-  </div>
-  <div class="foot-bottom"><span>© 2026 Legisly Labs, Inc. All rights reserved.</span><a class="x" href="https://x.com/LegislyAI">𝕏</a></div>
-</div></footer>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,7 +46,7 @@
       "name": "What is Legisly?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Legisly is a legislative tracking platform purpose-built for California lobbying firms. It covers the California legislature in a single integrated platform, and every bill arrives with an AI-written summary and amendment analysis. Shipped today: keyword and semantic bill search, tracking and positions, notes and assignments, a review inbox, engagements and time tracking, alerts by in-app, email, SMS and web push, hearings, legislators, committees, client reports, and a branded Client Intelligence Portal. On Intelligence and Team you also get the agentic AI assistant, bill and review recommendations, outreach targeting, and gut-and-amend detection. On the roadmap: live hearing capture and transcription, calendar sync, regulatory tracking, budget tracking, and FPPC compliance."
+        "text": "Legisly is a legislative tracking platform purpose-built for California lobbying firms. It covers the California legislature in a single integrated platform, and every bill arrives with an AI-written summary and amendment analysis. You get keyword and semantic bill search, tracking and positions, notes and assignments, a review inbox, engagements and time tracking, alerts by in-app, email, SMS and web push, hearings, calendar sync, regulatory tracking, legislators, committees, client reports, and a branded Client Intelligence Portal. On Intelligence and Team you also get the agentic AI assistant, bill and review recommendations, outreach targeting, and gut-and-amend detection."
       }
     },
     {
@@ -144,7 +54,7 @@
       "name": "Who is Legisly for?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Legisly is purpose-built for California lobbying firms and government affairs professionals, including solo lobbyists and small lobbying firms, mid-size and large CA lobbying firms, government affairs consultancies, trade associations with CA legislative priorities, and corporate government relations teams focused on Sacramento."
+        "text": "Legisly is purpose-built for California lobbying firms and government affairs professionals, including: Solo lobbyists and small lobbying firms; Mid-size and large CA lobbying firms; Government affairs consultancies; Trade associations with CA legislative priorities; Corporate government relations teams focused on Sacramento"
       }
     },
     {
@@ -152,15 +62,15 @@
       "name": "What jurisdictions do you cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Legisly covers the California legislature via leginfo.legislature.ca.gov — every bill, amendment, vote, committee analysis, hearing, legislator, and committee. Bill search is both keyword and semantic. Local government and multi-state coverage are planned for future phases. Today the ingested dataset is the California legislature; the AI assistant on Intelligence and Team can web-search beyond it."
+        "text": "Legisly covers the California legislature via leginfo.legislature.ca.gov — every bill, amendment, vote, committee analysis, hearing, legislator, and committee. Bill search is both keyword and semantic. The AI assistant on Intelligence and Team can web-search beyond it."
       }
     },
     {
       "@type": "Question",
-      "name": "What is Live Hearing Intelligence?",
+      "name": "What is Hearing Intelligence?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Live Hearing Intelligence is in development, not yet shipped. The plan is to capture and transcribe CA legislative hearings in real time with speaker identification and timestamp linking, then generate hearing summaries, extract key moments, detect votes, and score relevance per client. What Legisly provides today is the hearing schedule from the Assembly and Senate daily file, committee analyses, and the support/opposition register for each bill."
+        "text": "Every committee hearing from the Assembly and Senate daily files, refreshed hourly, with the committee analyses and the support/opposition register for each bill. When a hearing is set for a bill you track, your team is alerted in-app, by email, SMS, or web push."
       }
     },
     {
@@ -189,14 +99,6 @@
     },
     {
       "@type": "Question",
-      "name": "What will FPPC compliance tracking include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "FPPC compliance is on the roadmap, not in the product yet. The plan is contribution tracking, 460/496 form workflows, a fundraising activity log per client, and deadline alerts for filing dates."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Can I try Legisly before committing?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -214,5 +116,95 @@
   ]
 }
 </script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-sparkle" viewBox="0 0 24 24">
+    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+    <path d="M20 2v4" stroke="var(--ico-accent, currentColor)" />
+    <path d="M22 4h-4" stroke="var(--ico-accent, currentColor)" />
+    <circle cx="4" cy="20" r="2" />
+  </symbol>
+</svg>
+<nav class="bar" aria-label="Main"><div class="nav-in">
+  <a class="logo" href="index.html"><img class="mark" src="logo-mark.svg" alt="" width="32" height="32"><span>legisly<span class="est">Know everything.</span></span></a>
+  <div class="nav-links">
+    <div class="nav-mid"><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="about.html">About</a></div>
+    <a class="nav-login" data-app="login" href="https://app.legisly.ai/auth/login">Log in</a><a class="nav-cta" data-app="register" href="https://app.legisly.ai/auth/register">Start free trial</a>
+  </div>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
+
+<main>
+<header class="page-head q-head">
+  <div class="sky" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/dawn-tall.webp"><img src="img/dawn-2000.webp" srcset="img/dawn-1400.webp 1400w,img/dawn-2000.webp 2000w" sizes="100vw" width="2000" height="1400" alt="" fetchpriority="high"></picture></div>
+  <div class="arch" data-arch aria-hidden="true">
+    <span class="orb" style="--n:0;--x:0;--px:0;--y:112;--s:58;--z:8"><i><img src="img/sphere-teal.webp" width="420" height="420" alt=""></i></span>
+    <span class="orb" style="--n:1;--x:-322;--px:-220;--y:150;--s:84;--z:12"><i><img src="img/sphere.webp" width="420" height="420" alt=""></i></span>
+    <span class="orb" style="--n:2;--x:322;--px:220;--y:150;--s:84;--z:12"><i><img src="img/sphere.webp" width="420" height="420" alt=""></i></span>
+    <span class="orb" style="--n:3;--x:-560;--px:-372;--y:276;--s:138;--z:20"><i><img src="img/sphere.webp" width="420" height="420" alt=""></i></span>
+    <span class="orb" style="--n:4;--x:560;--px:372;--y:276;--s:138;--z:20"><i><img src="img/sphere.webp" width="420" height="420" alt=""></i></span>
+    <span class="orb" style="--n:5;--x:-812;--px:-560;--y:500;--s:236;--z:34"><i><img src="img/sphere.webp" width="420" height="420" alt=""></i></span>
+    <span class="orb" style="--n:6;--x:812;--px:560;--y:500;--s:236;--z:34"><i><img src="img/sphere.webp" width="420" height="420" alt=""></i></span>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>Frequently asked questions</span>
+    <h1>Everything you need <span class="pop">to know</span></h1>
+    <p class="lede">Answers about Legisly — coverage, migration, security, and pricing.</p>
+  </div>
+</header>
+
+<div class="wrap q-grid">
+  <nav class="q-side" data-spy aria-label="Questions by topic">
+      <a href="#product">Product &amp; coverage</a>
+      <a href="#platform">Platform &amp; intelligence</a>
+      <a href="#security">Security &amp; compliance</a>
+      <a href="#pricing">Pricing &amp; contact</a>
+  </nav>
+  <div>
+    <section class="q-group" id="product"><h2>Product &amp; coverage</h2><div class="faq-list">
+      <details class="faq" open><summary>What is Legisly?<span class="tw">+</span></summary><div class="ans"><p>Legisly is a legislative tracking platform purpose-built for California lobbying firms. It covers the California legislature in a single integrated platform, and every bill arrives with an AI-written summary and amendment analysis.</p><p>You get keyword and semantic bill search, tracking and positions, notes and assignments, a review inbox, engagements and time tracking, alerts by in-app, email, SMS and web push, hearings, calendar sync, regulatory tracking, legislators, committees, client reports, and a branded Client Intelligence Portal. On Intelligence and Team you also get the agentic AI assistant, bill and review recommendations, outreach targeting, and gut-and-amend detection.</p></div></details>
+      <details class="faq"><summary>Who is Legisly for?<span class="tw">+</span></summary><div class="ans"><p>Legisly is purpose-built for California lobbying firms and government affairs professionals, including:</p><div class="bul"><span><span class="ck" aria-hidden="true"></span>Solo lobbyists and small lobbying firms</span><span><span class="ck" aria-hidden="true"></span>Mid-size and large CA lobbying firms</span><span><span class="ck" aria-hidden="true"></span>Government affairs consultancies</span><span><span class="ck" aria-hidden="true"></span>Trade associations with CA legislative priorities</span><span><span class="ck" aria-hidden="true"></span>Corporate government relations teams focused on Sacramento</span></div></div></details>
+      <details class="faq"><summary>What jurisdictions do you cover?<span class="tw">+</span></summary><div class="ans"><p>Legisly covers the California legislature via leginfo.legislature.ca.gov — every bill, amendment, vote, committee analysis, hearing, legislator, and committee. Bill search is both keyword and semantic.</p><p>The AI assistant on Intelligence and Team can web-search beyond it.</p></div></details>
+    </div></section>
+    <section class="q-group" id="platform"><h2>Platform &amp; intelligence</h2><div class="faq-list">
+      <details class="faq"><summary>What is Hearing Intelligence?<span class="tw">+</span></summary><div class="ans"><p>Every committee hearing from the Assembly and Senate daily files, refreshed hourly, with the committee analyses and the support/opposition register for each bill.</p><p>When a hearing is set for a bill you track, your team is alerted in-app, by email, SMS, or web push.</p></div></details>
+      <details class="faq"><summary>What is the Client Intelligence Portal?<span class="tw">+</span></summary><div class="ans"><p>The Client Intelligence Portal is a white-labeled, read-only login that you give to your clients. Each client sees a live bill status dashboard, hearing alerts, position notes from their lobbyist, and a legislative calendar filtered to their issues.</p><p>The portal is branded per firm (your branding, not Legisly's), and a WYSIWYG builder lets you customize what each client sees.</p></div></details>
+      <details class="faq"><summary>Can I migrate from my current tools?<span class="tw">+</span></summary><div class="ans"><p>Yes. Legisly includes a Data Migration Wizard that imports your client bill lists, positions, tags, notes, and historical tracking data via CSV/Excel. We support imports from any legacy legislative tracking system.</p><p>Your firm can switch without losing any client history or data.</p></div></details>
+    </div></section>
+    <section class="q-group" id="security"><h2>Security &amp; compliance</h2><div class="faq-list">
+      <details class="faq"><summary>Is my data secure?<span class="tw">+</span></summary><div class="ans"><p>Absolutely. Legisly uses multi-tenant architecture with strict firm and client separation. We use bank-level encryption for all data in transit and at rest. Client positions, internal memos, and firm data are never shared between tenants.</p><p>Enterprise plans include SSO/OAuth and role-based access control. See our <a href="security.html">Security page</a> for details.</p></div></details>
+    </div></section>
+    <section class="q-group" id="pricing"><h2>Pricing &amp; contact</h2><div class="faq-list">
+      <details class="faq"><summary>Can I try Legisly before committing?<span class="tw">+</span></summary><div class="ans"><p>Yes — every plan starts with a 14-day free trial. A card is required to begin, but nothing is charged today; the first payment lands when the trial ends, and you can cancel any time before that.</p><p>There is no sales call in the way: pick a plan, enter a card, and your workspace is provisioned automatically. If you would rather be walked through it, book a 30-minute demo and we will set your firm up together.</p></div></details>
+      <details class="faq"><summary>How do I get in touch?<span class="tw">+</span></summary><div class="ans"><p>Email us at <a href="mailto:contact@legisly.ai">contact@legisly.ai</a> or visit our <a href="contact.html">Contact page</a>. We respond to all inquiries within 24 hours.</p></div></details>
+    </div></section>
+  </div>
+</div>
+
+<section class="cta-sec"><div class="wrap">
+  <div class="cta-card reveal" data-scrub>
+    <img class="scene" src="img/dusk-2000.webp" srcset="img/dusk-1000.webp 1000w,img/dusk-2000.webp 2000w" sizes="(max-width:700px) 900px,1200px" width="2000" height="1240" alt="" loading="lazy">
+    <div class="in">
+      <span class="pin">We're happy to help</span>
+      <h2>Still have questions?</h2>
+      <p>Get in touch and we'll get back to you within 24 hours.</p>
+      <div class="cta-actions"><a class="btn primary" href="contact.html">Contact Us →</a></div>
+    </div>
+    <img class="prop" src="img/still-mind-1200.webp" srcset="img/still-mind-700.webp 700w,img/still-mind-1200.webp 1200w" sizes="(max-width:920px) 620px,760px" width="1200" height="800" alt="" loading="lazy">
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="logo" href="index.html"><img class="mark" src="logo-mark.svg" alt="" width="32" height="32"><span>legisly<span class="est">Know everything.</span></span></a><p>Legislative tracking with an AI summary on every bill, purpose-built for California lobbying firms.</p></div>
+    <div class="foot-col"><h4>Product</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="how-it-works.html">How It Works</a><a href="faq.html">FAQ</a><a href="https://calendly.com/legislyca/legisly-demo?month=2026-06" target="_blank" rel="noopener">Book a Demo</a></div>
+    <div class="foot-col"><h4>Company</h4><a href="about.html">About</a><a href="blog.html">Blog</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a></div>
+  </div>
+  <canvas class="foot-dots" data-wordmark aria-hidden="true"></canvas>
+  <div class="foot-bottom"><span>© 2026 Legisly Labs, Inc. All rights reserved.</span><a class="x" href="https://x.com/LegislyAI" aria-label="Legisly on X">𝕏</a></div>
+</div></footer>
 </body>
 </html>
