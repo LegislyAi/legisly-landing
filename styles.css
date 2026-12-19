@@ -54,6 +54,7 @@ table{border-collapse:collapse;width:100%}
 ::selection{background:var(--hero-b);color:var(--ink)}
 :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
+.nb{white-space:nowrap}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{width:100%;max-width:calc(var(--w) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -183,6 +184,7 @@ section{position:relative;padding:clamp(60px,6.6vw,94px) 0}
 /* over the orange sky the brand orange goes deeper, so the words stay easy to read */
 .page-head .pop{background-image:linear-gradient(96deg,#A23003 0%,#D2450A 58%,#E4540F 100%)}
 .page-head .lede{max-width:600px;margin-inline:auto;color:color-mix(in srgb,var(--ink) 80%,var(--muted))}
+@media (min-width:701px) and (max-width:920px){.page-head .lede{max-width:500px}}
 .page-head .eyebrow,.page-head h1,.page-head .lede,.page-head .after{animation:rise .9s var(--t,.05s) var(--ease) backwards}
 .page-head h1{--t:.13s}.page-head .lede{--t:.21s}.page-head .after{--t:.3s}
 .page-head .orb i{animation:pop .7s calc(var(--n)*.06s) ease-out backwards,settle 1.3s calc(var(--n)*.06s) cubic-bezier(.2,.8,.2,1) backwards}

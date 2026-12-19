@@ -80,11 +80,11 @@
 .now .talk>*{animation:come .6s calc(.15s + var(--i)*.85s) var(--ease) backwards}
 /* a floor vote, seat by seat */
 .floor{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;padding:20px 30px 22px}
-.floor .t{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--copy)}.floor .t b{font-weight:700;color:var(--ink)}
+.floor .t{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;white-space:nowrap;font-size:14px;color:var(--copy)}.floor .t b{font-weight:700;color:var(--ink)}
 .chamber{width:min(400px,100%);height:auto;overflow:visible}
 .chamber circle{fill:#D9CBBB}.chamber .a{fill:var(--assembly)}.chamber .n{fill:var(--senate)}
 .now .chamber circle{transform-box:fill-box;transform-origin:50% 50%;animation:seat .5s calc(.2s + var(--i)*.022s) var(--spring) backwards}@keyframes seat{from{opacity:0;transform:scale(0)}}
-.hall{position:relative;display:grid;justify-items:center;width:100%}.hall>b{position:absolute;bottom:2px;font:600 34px/1 var(--display);letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hall{position:relative;display:grid;justify-items:center;width:100%;container-type:inline-size}.hall>b{position:absolute;bottom:2px;font:600 min(34px,8.6cqw)/1 var(--display);letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
 .tally{display:flex;gap:22px;margin-top:14px;font-size:14px;color:var(--text)}.tally span{display:flex;align-items:center;gap:7px}.tally i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 
 /* the same news, four ways */
@@ -101,11 +101,14 @@
 .track span{position:relative;z-index:1;padding-top:28px}.track span::before{content:"";position:absolute;left:50%;top:0;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #E9DACA}.track .done::before{background:var(--primary);box-shadow:none}
 .track .at{color:var(--ink);font-weight:700}.track .at::before{width:27px;height:27px;top:-5px;margin-left:-13.5px;background:url(img/sphere-teal.webp) center/cover;box-shadow:0 0 0 5px rgba(6,182,164,.16)}
 .now .track::after{animation:fill 1.5s .3s var(--ease) backwards}.now .track .at::before{animation:tickin .7s 1.3s var(--spring) backwards}
-.rule .f{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:#FDF4DA;font-size:13.5px;font-weight:600;color:#6B4C0B}.rule .f .ico{width:17px;height:17px}.rule .f em{margin-left:auto;font-style:normal;font-weight:500}
+.rule .f{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:#FDF4DA;font-size:13.5px;font-weight:600;color:#6B4C0B}.rule .f .ico{width:17px;height:17px}.rule .f em{margin-left:auto;white-space:nowrap;font-style:normal;font-weight:500}
 
 @media (max-width:1060px){
   .fcard.third{grid-column:span 3}.fcard.third:first-child{grid-column:1/-1}
   .fcard.wide{flex-direction:column}.fcard.wide .vista{width:auto;min-height:0;height:400px;margin:8px 8px 0}.fcard.wide .txt{align-self:auto;padding:24px 28px 32px}
+}
+@media (min-width:761px) and (max-width:960px){
+  .rule{left:16px;right:16px;padding:20px 16px}.track{font-size:11.5px}.pings{padding:16px}.talk{padding:16px 18px;font-size:13.5px}
 }
 @media (max-width:760px){
   .f-head .wrap{position:relative;z-index:2}
@@ -114,8 +117,14 @@
   .fgrid{grid-template-columns:minmax(0,1fr)}.fcard,.fcard.third,.fcard.third:first-child{grid-column:auto}
   .cat{height:300px;padding:24px 22px;align-items:flex-start}.cat .still{right:-12%;width:104%;bottom:-6%}.cat.dark>img:first-child{left:-4%;width:150%}.cat.dark::before{background:linear-gradient(180deg,rgba(40,14,5,.5) 20%,transparent 78%)}
   .fcard .vista,.fcard.wide .vista{height:320px}.fcard .txt,.fcard.wide .txt,.fcard.third .txt{padding:20px 20px 26px}
+  .fcard .vista.tall{height:384px}
+  .s-sync .b{grid-template-columns:56px 1fr auto;gap:8px}
   .fcard .vista .win{width:600px!important}
   .talk{padding:20px;font-size:14px}.rule{left:14px;right:14px;padding:18px 16px}.track{font-size:11.5px}.pings{padding:16px}.ping{padding:11px 13px}
+}
+/* the smallest phones: the same scenes, drawn smaller */
+@media (max-width:345px){
+  .fcard .art>*,.fcard .pings,.fcard .rule{zoom:.82}
 }
 </style>
 </head>
@@ -331,7 +340,7 @@
   <div class="vista cat dark reveal" data-scrub><img src="img/valley-night.webp" width="1100" height="1000" alt="" loading="lazy"><img class="still" src="img/still-bell-1200.webp" srcset="img/still-bell-700.webp 700w,img/still-bell-1200.webp 1200w" sizes="(max-width:760px) 104vw,640px" width="1200" height="800" alt="" loading="lazy"><h2>Alerts &amp; compliance</h2></div>
   <div class="fgrid">
     <article class="fcard reveal">
-      <div class="vista now" data-play data-scrub aria-hidden="true"><img src="img/valley-gold.webp" width="1100" height="1000" alt="" loading="lazy"><div class="pings">
+      <div class="vista now tall" data-play data-scrub aria-hidden="true"><img src="img/valley-gold.webp" width="1100" height="1000" alt="" loading="lazy"><div class="pings">
         <div class="ui ping" style="--i:0"><span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></span><b>AB 1997 was amended</b><em>now</em><small>In-app · Bayline Housing Alliance supports it</small></div>
         <div class="ui ping" style="--i:1"><span class="ic ic-green"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><b>Hearing set for AB 1997</b><em>2m</em><small>SMS · Assembly Housing, Wednesday at 9 a.m.</small></div>
         <div class="ui ping" style="--i:2"><span class="ic ic-ai"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><b>SB 1094 passed committee, 10⁠–⁠0</b><em>1h</em><small>Email · Business, Professions</small></div>
