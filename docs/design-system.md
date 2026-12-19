@@ -5,115 +5,175 @@ authoritative values are the `:root` variables in `styles.css`; this doc
 describes how to use them. If the two disagree, `styles.css` wins — update
 this doc to match.
 
+## The idea: first light
+
+The mark is a dome of dots with a teal one at the top. On the site those dots are glass
+spheres standing over a California valley at dawn, and the product stands in that valley.
+Everything follows from it:
+
+- The page is cream and light. Color comes from the sky, the pictures and one orange button per view.
+- **Teal is the AI and the top of the dome.** The teal sphere is the one thing that travels:
+  down the path on How It Works, up the steps on Careers, away from the column on 404.
+  Don't use teal for anything that is neither.
+- Big pictures, small controls. Pictures carry the weight; type, buttons and cards stay compact.
+- Show the product. A claim sits beside the part of the app that makes it true.
+
 ## Color Palette
 
 | Variable | Hex | Usage |
 |----------|-----|-------|
-| --primary | #F26419 | Brand orange — CTAs, links, accents, active nav |
-| --primary-2 | #FF8A3D | Lighter orange, gradients, hovers |
+| --primary | #F26419 | Brand orange — accents, icons, rules, active states |
+| --primary-2 | #FF8A3D | Lighter orange, gradients |
 | --primary-soft | #FFE0CC | Soft orange backgrounds, pills |
-| --accent | #06B6A4 | Teal accent — eyebrows, kickers, AI callouts |
-| --accent-soft | #C6F4EE | Soft teal backgrounds |
-| --assembly | #1FA85F | Green — Assembly-related UI, vote callouts |
-| --senate | #EE4B4B | Red — Senate-related UI, live indicators |
-| --gold | #F2C744 | Highlights (`.hl`), badges, trust pins |
-| --hero-a / --hero-b | #FF7A2F / #FFB347 | Hero/CTA gradient endpoints |
+| --press-a / --press-b | #D24A08 / #B93D05 | Primary button, deep enough for white words |
+| --accent / --accent-soft | #06B6A4 / #C6F4EE | Teal — AI, the apex dot, check marks |
+| --assembly / --assembly-soft | #1FA85F / #D5F2E0 | Assembly, Support |
+| --senate / --senate-soft | #EE4B4B / #FCDEDE | Senate, Oppose |
+| --gold / --gold-soft | #F2C744 / #FBEFC5 | Watch, deadlines, the trial seal |
+| --hero-b | #FFB347 | Warm highlights on dark |
 | --bg | #FFF6EC | Warm cream page background |
 | --surface / --surface-2 | #FFFFFF / #FFF9F2 | Card and panel backgrounds |
 | --ink / --text / --muted | #2A1D14 / #3A2A1F / #8A7160 | Text colors (warm browns) |
-| --border | #F0DEC9 | 1px borders on cards, nav, inputs |
-| --dark / --dark-2 | #231712 / #2E2018 | Dark sections (footer) |
+| --border | #F0DEC9 | 1px borders on inputs and tags |
+| --night | #12191B | Footer and the dark foot of the security section |
 
-Each accent color has a `-soft` pair for tinted backgrounds; use
-`color-mix(in srgb, var(--x) N%, ...)` for in-between tints.
+Derived in `:root` from the colors above, for text that has to stay readable:
+`--copy` (body copy), `--primary-ink` (orange links and small orange text),
+`--primary-deep` (orange text on `--primary-soft`), `--accent-ink` (teal text),
+`--green-ink` and `--red-ink`. Use the plain accents for fills and icons, never for small text.
+
+Gradients are the brand orange as a sunrise: `--ember` for bars and numerals, `.pop` and `.hl`
+for a phrase in a heading. The text gradient stops at #EF6414, the lightest orange that still
+reads on cream; over the sky (`.page-head`, the hero) it is a step deeper.
 
 ## Typography
 
-- Headings / display (`--display`): Bricolage Grotesque (400–800), tight letter-spacing (-.02em)
-- Body / UI (`--body`): Hanken Grotesk (400–800)
-- Headline sizes use `clamp()` for fluid scaling
+- Headings / display (`--display`): Bricolage Grotesque, 600, tight letter-spacing (-.036em to -.042em)
+- Body / UI (`--body`): Hanken Grotesk (400–700)
+- h1 40–68px, h2 30–46px, h3 18px, body 16px, `.lede` 17–19px; all fluid with `clamp()`
+- Sentence case everywhere; no all-caps labels. Nothing a visitor has to read is under 13px
+- A small label above a heading is a `.kicker` (a teal dot and orange words). In a page top it is an `.eyebrow` pill
 
 ## Key Rules
 
-- Rounded corners everywhere: `--radius` (18px) for cards, `--radius-sm` (12px) for smaller elements, `border-radius:999px` for pills
-- Borders are 1px solid `--border`
-- Shadows are warm-toned (`--shadow`, `--shadow-lift`) — never gray-blue
-- Hover lift pattern: `transform:translateY(-2px)` (buttons) or `-5px` (cards) plus `--shadow-lift`
-- Scroll-in animation: add `.reveal` class; the per-page IntersectionObserver script adds `.in`
-- Sentence case headlines (no uppercase except `.kicker` labels)
+- Content is 1200px wide (`--w`) with a 24px gutter (16px on phones)
+- Radii: 999px for buttons and pills, `--radius` (20px) for cards, 28–32px for panels and pictures
+- Borders are 1px `--line`, drawn as an inset shadow
+- Shadows are warm (`--shadow-1` resting, `--shadow-2` raised, `--shadow-3` the product window) — never gray-blue
+- Buttons are 46px pills: `.btn.primary`, `.btn.ghost`, and `.btn.glass` on dark
+- No `backdrop-filter`, no WebGL and no large animated blur: many office computers have no
+  graphics card, and the site has to stay smooth there. Pictures are rendered ahead of time
+- Scroll-in animation: add the `.reveal` class to each card, not the grid, so they arrive one after another; `site.js` adds `.in`
+
+## What every page is built from
+
+| Piece | What it is |
+|-------|------------|
+| `.page-head` with `.sky` and `.arch` | The top of a page: the valley, and the spheres of the dome opening over the heading |
+| `.win` | A picture of the app in a glass edge |
+| `.ui` | A small part of the app, drawn in HTML so it can move |
+| `.vista` with `.still` | A valley with a still life standing in it; the two drift at different speeds |
+| `.cells` | Facts in one divided panel, whose lines warm up around the pointer |
+| `.cta-card` with `.peek` or `.prop` | The closing card: the valley at dusk, with the app or a still life coming in from the right |
+| footer `data-wordmark` | The name set in dots that make way for the pointer |
+
+Each page also has one scene of its own: the fan of windows on Features, the ball and its path
+on How It Works, a ball for every seat on Pricing, the Capitol on About, the open vault on
+Security, five pedestals with one free on Careers, the letter on Contact, the shelf on Blog,
+the finished dome on Thank You and the fallen column on 404. A new page gets its own; it
+doesn't borrow one.
+
+## Pictures
+
+All pictures are our own; see [img/CREDITS.md](../img/CREDITS.md). No stock photos.
+
+- **App pictures** (`app-*.webp`) are the real product with a made-up firm (Blue Oak Public
+  Affairs), made-up clients and public bills. Never use a customer's data. Take them again when
+  the app's look changes.
+- **Valleys** (`dawn-*`, `dusk-*`, `valley-*`), **spheres** and **still lifes** (`still-*`) are 3D
+  renders in one set of materials and one low sun. Still lifes have a clear background, so they
+  can stand in any valley.
+- Every picture ships in two widths and is used with `srcset`. They are decoration and take `alt=""`.
+- Anything drawn inside a picture or a `.ui` scene is `aria-hidden`; the words beside it say it.
 
 ## Icons
 
-Never use emoji or text glyphs (▤ ◉ ✦ 🔐 …) as feature icons. The icon set in
-`icons.svg` is adapted from Lucide v1.17 (ISC license, lucide.dev) and
-remastered as duotone: strokes inherit `currentColor`; chosen detail sub-paths
-(the check, the dot, the spark) use `var(--ico-accent)` as the second color.
+Never use emoji or text glyphs (▤ ◉ ✦ ★ …) as icons. The icon set in `icons.svg` is adapted
+from Lucide v1.17 (ISC license, lucide.dev). The feature icons are duotone: strokes inherit
+`currentColor`; chosen detail sub-paths (the check, the dot, the spark) use `var(--ico-accent)`
+as the second color. The interface icons are single-color.
 
-Usage — `icons.svg` is the source of truth, but it is **inlined as a hidden
-`<svg>` right after `<body>`** on every page that uses icons (index, about,
-careers, security, blog). Never load it with fetch() or external
-`<use href="file#id">` — both break on file:// and older Safari. When icons.svg
-changes, re-sync the inlined copy on those pages. Reference symbols
-same-document:
+Usage — `icons.svg` is the source of truth, but the symbols a page uses are **inlined in a
+hidden `<svg>` right after `<body>`**. Never load it with fetch() or external
+`<use href="file#id">` — both break on file:// and older Safari. Copy in the symbols a page
+needs, and re-copy them when icons.svg changes. Reference them same-document:
 
 ```html
-<div class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-bill"/></svg></div>
+<span class="ic ic-primary"><svg class="ico" aria-hidden="true"><use href="#i-bill"/></svg></span>
 ```
 
-Tint plates (defined in styles.css): `.ic-primary` (orange/teal accent),
-`.ic-ai` (teal/orange), `.ic-live` (red/gold), `.ic-green` (green/orange),
-`.ic-gold` (gold/orange). Cards animate the plate on hover
-(`scale(1.1) rotate(-5deg)` with the `--spring` easing).
+Tint plates (defined in styles.css): `.ic-primary` (orange), `.ic-ai` (teal), `.ic-live` (red),
+`.ic-green`, `.ic-gold`.
 
-Available symbols: i-bill, i-live, i-report, i-users, i-calendar, i-sparkle,
-i-scale, i-bolt, i-heart, i-cycle, i-globe, i-rocket, i-bulb, i-chart-up,
-i-cpu, i-pie, i-lock, i-server, i-key, i-activity, i-shield, i-target, i-bell.
-Add new icons to icons.svg following the same grid/stroke/accent rules.
+Feature symbols: i-bill, i-live, i-report, i-users, i-calendar, i-sparkle, i-scale, i-bolt,
+i-heart, i-cycle, i-globe, i-rocket, i-bulb, i-chart-up, i-cpu, i-pie, i-lock, i-server, i-key,
+i-activity, i-shield, i-target, i-bell. The interface symbols after them in the file (i-arrow,
+i-search, i-check and the rest) are for buttons and the small app scenes.
 
-## Roadmap marker
+## What the site says
 
-Features that are designed but not shipped carry `.soon` — a gold-tinted pill
-reading "Coming soon", using the same tint as `.ic-gold` so it reads as
-distinct from the orange "Automated" and teal "AI-Powered" capability pills.
-Use `.soon.on-dark` on dark sections. Index's feature cards use the matching
-`.t-soon` tagpill variant.
+The product is live and people pay for it with a card, so the site sells what it does today.
 
-Never present an unshipped capability without one. The paired copy should also
-say what *does* ship today, so the section stays useful rather than aspirational.
+- Don't mention work that isn't finished: no "coming soon", "in development" or "roadmap".
+- A feature goes on the site the day it works in production, and not before.
+- "Automated" (orange) and "AI-Powered" (teal) are the only capability pills.
 
 ## Nav & CTA pattern
 
-Every page's nav closes with the same two-door pair: `.nav-login` (quiet muted
-text link, existing customers) then `.nav-cta` (orange button, "Start free
-trial"). In the mobile drawer the pair is separated from the section links by a
-1px `--border` rule so the auth actions read as their own group.
+Every page's nav closes with the same two-door pair: `.nav-login` (quiet text link, existing
+customers) then `.nav-cta` (dark pill, "Start free trial"). The bar is clear over the sky and
+draws in to a floating pill once the page has moved.
 
-Closing CTA cards pair the trial button with a demo button inside
-`.cta-actions`; on `.cta-card` the ghost button is re-tinted for the orange
-gradient (translucent white fill, white text) and both go full-width under 560px.
+Closing cards pair the trial button with a demo button inside `.cta-actions`. There is one
+orange button per view; a second action is `.ghost`, or `.glass` on dark.
 
 ## Motion
 
-- Stacked warm shadows (`--shadow`, `--shadow-lift`): hairline ring + contact
-  + ambient. Never a single heavy drop.
-- Hero atmosphere: blurred aurora blobs (`.hero::before`, drifting 16s loop) —
-  warm orange/amber dominant, teal kept faint (≤14%) so the cream never reads
-  muddy. Gradient headline accent via `background-clip:text` on `.pop`.
-- The hero trial badge ("FREE FOR 14 DAYS") is an organic ink-stamp SVG (wobbly
-  blob + dashed ring + satellite droplets) with a delayed "thunk" entrance
-  (`stamp` keyframes). Promotional badges should use this stamped-ink language,
-  not plain circles.
-- Primary buttons carry a hover sheen sweep (`.btn.primary::after`).
-- Buttons: hover = `translateY(-2px)` + lift shadow; press = `scale(.97)`.
-- Cards: hover = lift + orange-tinted border + 3px gradient top hairline
-  (`::before`) + icon plate spring.
-- Scroll reveals via `.reveal`; hero uses the `rise` entrance choreography
-  (staggered 80ms delays).
-- `--spring` (`cubic-bezier(.34,1.4,.5,1)`) is the standard overshoot easing
-  for icon/ornament micro-interactions.
-- All motion is disabled under `prefers-reduced-motion` (handled globally in
-  styles.css — never add an animation outside that guard's reach).
-- Keyboard focus uses the global `:focus-visible` orange outline.
+`motion.js` runs everything below; a page opts in with an attribute.
+
+| Attribute | What it does |
+|-----------|--------------|
+| `data-arch` | The spheres over a page's top: they open like the dome, bob, drift apart with the scroll and lean away from the pointer. |
+| `data-scrub` | Sets `--p` from 0 (entering the screen) to 1 (leaving). `"tilt"` runs while the product window stands up. CSS does the rest from `--p`. |
+| `data-lean` | Leans a board a few degrees toward the pointer. |
+| `data-live` | Runs an element's looping animations only while it is on screen. |
+| `data-play` | Starts a scene over each time it comes into view. |
+| `data-avery` | The assistant, answering: the question, the dots, the words, the finished report. |
+| `data-mind` | The assistant as a ball of dots that turns, becomes a page or the mark, and reaches for what it can do. |
+| `data-steps` + `data-step` | Steps that take turns; the bar that fills is the clock. |
+| `data-rail` | A row of cards with arrows and marks. |
+| `data-count` | A number that counts up once. |
+| `data-words` | A paragraph that lights up word by word as it is read. |
+| `data-compare` | Two pictures under one handle. A real slider, so it works from the keyboard. |
+| `data-spy` | A side list that follows the reader. |
+| `data-vault` | The dial that turns shut. |
+| `data-tabs` | Questions, one group at a time. |
+| `data-mark` | The marks on a path that light up behind the ball. |
+| `data-crew` | Pricing: a ball for every seat, and the one on the price steps. |
+| `data-wordmark` | The name at the foot of the page, in dots. |
+
+Rules:
+
+- Motion never carries content. `--p` defaults to its finished value in CSS, so a page without
+  JavaScript shows the end state and every word.
+- Everything stands still under `prefers-reduced-motion`.
+- Animate `transform` and `opacity` only. Loops and canvases stop while they are off screen or
+  the tab is in the background.
+- A loop that never ends moves in small steps on one 75 ms clock (`bob`, `spin`), so the browser
+  redraws the scene 13 times a second instead of 60. Canvases draw at most 30 times a second.
+  Without a graphics card every redraw costs the visitor's processor.
+- `--ease` is the standard curve; `--spring` is for small things that land.
+- Pressing a button scales it to .97. Keyboard focus uses the global `:focus-visible` outline.
 
 ## Brand Assets (Logo)
 

@@ -91,24 +91,22 @@
     });
   }
 
+  /* Cards that arrive together come in one after another. The .js class is what hides them
+     beforehand, so without this file they are simply there. */
   function reveals() {
     var els = document.querySelectorAll('.reveal');
-    if (!els.length) return;
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('in'); });
-      return;
-    }
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js');
     var io = new IntersectionObserver(function (entries) {
+      var turn = 0;
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
+        entry.target.style.setProperty('--d', Math.min(turn++, 5) * 0.08 + 's');
         entry.target.classList.add('in');
         io.unobserve(entry.target);
       });
-    }, { threshold: .12 });
-    els.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 3) * 0.08 + 's';
-      io.observe(el);
-    });
+    }, { threshold: .08 });
+    els.forEach(function (el) { io.observe(el); });
   }
 
   /* A sale for everyone, when one is live: the bar says it, and the pricing page
