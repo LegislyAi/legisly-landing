@@ -214,16 +214,12 @@ section{position:relative;padding:clamp(60px,6.6vw,94px) 0}
 @keyframes bob{0%{transform:translateY(-7px)}12.5%{transform:translateY(-6.47px)}25%{transform:translateY(-4.95px)}37.5%{transform:translateY(-2.68px)}50%{transform:translateY(0)}62.5%{transform:translateY(2.68px)}75%{transform:translateY(4.95px)}87.5%{transform:translateY(6.47px)}to{transform:translateY(7px)}}
 
 
-/* the mark's dome of dots, as balls over the valley. --x --y: where each one floats, --s: how large, --z: how near;
-   --lx --ly --ls: where it stood in the mark */
+/* the mark's dome of dots, as balls over the valley. --x --y: where each one floats, --s: how large, --z: how near */
 .orb{position:absolute;z-index:-1;left:50%;top:0;width:calc(var(--s)*var(--u));aspect-ratio:1;margin-left:calc(var(--s)*var(--u)*-.5);transform:translate3d(calc(var(--x)*var(--u) + var(--mx,0)*var(--z)*1px),calc((var(--y) - var(--s)*.5)*var(--u) + var(--sy,0)*var(--z)*-.011px),0);pointer-events:none}
 .apex{--y:142}
 @media (min-width:1600px){.apex{--y:114}}
 .orb i,.orb img{display:block;width:100%;height:100%}
 .orb img{animation:bob 6s calc(var(--n)*-1.125s) steps(10) infinite alternate}
-.orb i{animation:open 1.5s calc(.42s + var(--n)*.02s) cubic-bezier(.6,-.02,.14,1) backwards,pop .5s calc(var(--n)*.05s) var(--spring) backwards}
-/* where each ball stands in the mark (--lx --ly), and how large (--ls) */
-@keyframes open{from{transform:translate(calc((var(--lx) - var(--x))*var(--u)),calc((var(--ly) - var(--y) + 250)*var(--u))) scale(calc(var(--ls)/var(--s)))}}
 @keyframes pop{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 @keyframes come{from{opacity:0;transform:translateY(.9em) scale(.97)}}

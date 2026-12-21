@@ -143,7 +143,7 @@ orange button per view; a second action is `.ghost`, or `.glass` on dark.
 
 | Attribute | What it does |
 |-----------|--------------|
-| `data-arch` | The spheres over a page's top: they open like the dome, bob, drift apart with the scroll and lean away from the pointer. |
+| `data-arch` | The spheres over a page's top: they bob, drift apart with the scroll and lean away from the pointer. On the home page they start as the mark's dots and fly out into the arch (see "The home page's opening"); elsewhere they rise into place. |
 | `data-scrub` | Sets `--p` from 0 (entering the screen) to 1 (leaving). `"tilt"` runs while the product window stands up. CSS does the rest from `--p`. |
 | `data-lean` | Leans a board a few degrees toward the pointer. |
 | `data-live` | Runs an element's looping animations only while it is on screen. |
@@ -168,11 +168,25 @@ Rules:
   JavaScript shows the end state and every word.
 - Everything stands still under `prefers-reduced-motion`.
 - Animate `transform` and `opacity` only. Loops and canvases stop while they are off screen or
-  the tab is in the background.
+  the tab is in the background. The one exception is the home page's opening, below.
 - A loop that never ends moves in small steps on one 75 ms clock (`bob`, `spin`), so the browser
   redraws the scene 13 times a second instead of 60. Canvases draw at most 30 times a second.
   Without a graphics card every redraw costs the visitor's processor.
 - `--ease` is the standard curve; `--spring` is for small things that land.
+
+### The home page's opening
+
+It plays on the first view in a tab (coming back to the home page in the same tab goes straight to the arch) and takes about 1.5 s to reach the buttons:
+
+1. The mark lands where the headline will be (`.emblem`, its middle at `--emblem`), with the glass spheres as its dots.
+2. At 0.6 s the dots fly out into the arch, sideways first so they are clear of the words before the words
+   arrive. The mark rounds into a disc and fades while its bar stretches like a horizon, and one ring of light
+   (`.wave`) goes out from it.
+3. From 0.9 s the eyebrow, then the headline word by word, out of a blur; then the line under it, the buttons
+   and the product window.
+
+The disc's rounding and the words' blur are the only animated properties on the site other than `transform`
+and `opacity`; measured in Chrome without a graphics card, the opening runs as smoothly as the one before it.
 - Pressing a button scales it to .97. Keyboard focus uses the global `:focus-visible` outline.
 
 ## Brand Assets (Logo)
@@ -200,4 +214,4 @@ Usage rules:
 - In the nav/footer the mark is `<img class="mark" src="logo-mark.svg" alt="" width="38" height="38">` followed by the "legisly" wordmark as text — keep `alt=""` (the link text names it).
 - In both nav and footer, the badge under the wordmark (`.est`) carries the brand tagline "Know everything." — mark + wordmark + tagline echoes the horizontal lockup, in live text. Don't put the lockup PNGs in page chrome (the tagline is illegible at nav size); they're for large surfaces: og-image, decks, marketing.
 - `.logo .mark` CSS uses `border-radius:21%` to match the artwork's baked corner radius so `--shadow` hugs the icon.
-- Never redraw the mark with CSS; always use logo-mark.svg.
+- Never redraw the mark with CSS; always use logo-mark.svg. The one exception is the home page's opening, where the dots have to fly: there the tile and its bar follow logo-mark.svg's own proportions (21% corners, the bar 62.5% of the way down) and the dots are the glass spheres.
